@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vesuvio · Pizza napolitana</title>
-<meta name="description" content="Pizza napolitana con combinaciones fuera de lo común en Zapote, San José. Frescas para recoger o empacadas al vacío con entrega a domicilio. Pedidos por WhatsApp.">
+<meta name="description" content="Pizza napolitana de 30 cm con combinaciones fuera de lo común en Zapote, San José. Frescas para recoger o empacadas al vacío con entrega a domicilio. Pedidos por WhatsApp.">
 <meta name="theme-color" content="#004AAD">
 <link rel="canonical" href="https://vesuvio-cr.github.io/">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -53,6 +53,7 @@ h1,h2,h3{font-family:var(--serif);margin:0;text-wrap:balance}
 .btn.claro{background:transparent;color:var(--azul);border:1.5px solid var(--azul)}
 .btn.claro:hover{background:var(--velo)}
 .precio{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.medida{display:block;font-size:13px;font-weight:400;white-space:nowrap}
 /* encabezado */
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
 .top nav{display:flex;flex-wrap:wrap;gap:4px 18px}
@@ -74,7 +75,7 @@ h1,h2,h3{font-family:var(--serif);margin:0;text-wrap:balance}
 /* finde */
 .finde{margin:40px auto 0;max-width:640px;border:1.5px solid var(--azul);border-radius:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:hidden}
 .finde>div{padding:16px 18px}.finde>div+div{border-left:1.5px solid var(--azul)}
-.finde p{margin:4px 0 0}.finde .limite{grid-column:1/-1;border-top:1.5px solid var(--azul);background:var(--oro);text-align:center;padding:12px 16px;font-weight:700}
+.finde p{margin:4px 0 0}#fFresca,#fEmpacada{white-space:pre-line}.finde .limite{grid-column:1/-1;border-top:1.5px solid var(--azul);background:var(--oro);text-align:center;padding:12px 16px;font-weight:700}
 .finde.cerrado .limite{background:var(--velo)}
 /* secciones */
 section.band{padding-top:clamp(64px,9vw,112px)}
@@ -180,7 +181,7 @@ body.con-carrito{padding-bottom:84px}
 </section>
 
 <section class="wrap band" id="menu" aria-labelledby="tMenu">
-  <div class="titulo"><h2 id="tMenu">El menú</h2><p>Todas las pizzas a <span class="precio" id="pUnit"></span>. Escogé las tuyas y armamos el pedido abajo.</p></div>
+  <div class="titulo"><h2 id="tMenu">El menú</h2><p>Todas las pizzas miden <strong>30&#8239;cm de diámetro</strong> y cuestan <span class="precio" id="pUnit"></span>. Escogé las tuyas y armamos el pedido abajo.</p></div>
   <div class="grid" id="gPizzas"></div>
 </section>
 
@@ -249,6 +250,7 @@ body.con-carrito{padding-bottom:84px}
 <section class="wrap band" id="preguntas" aria-labelledby="tPreg">
   <div class="titulo"><h2 id="tPreg">Preguntas</h2></div>
   <details><summary>¿Cuándo abren?</summary><p>Dos fines de semana al mes. Anunciamos cada fecha en las historias de <a href="https://www.instagram.com/vesuvio.cr/">@vesuvio.cr</a>.</p></details>
+  <details><summary>¿De qué tamaño son las pizzas?</summary><p>Todas miden 30&#8239;cm de diámetro.</p></details>
   <details><summary>¿Hasta cuándo puedo pedir?</summary><p>Hasta el <span id="faqCierre">jueves a las 5:00 pm</span> de la semana de entrega. Es preventa: no hay límite de pizzas, pero después del jueves ya no recibimos pedidos.</p></details>
   <details><summary>¿Cómo pago?</summary><p>Por SINPE Móvil al 8570 3467, cuando te confirmemos el pedido por WhatsApp.</p></details>
   <details><summary>¿Qué diferencia hay entre frescas y empacadas?</summary><p>Las frescas salen del horno y las recogés (o mandás un Uber) de 6:00 pm a 9:00 pm. Las empacadas son las mismas pizzas, cocinadas y selladas al vacío, para que las calentés en casa; te las llevamos el <span class="diaEmp">día de entrega</span> de 12:00 pm a 4:00 pm.</p></details>
@@ -339,8 +341,8 @@ let cerrado = estaCerrado();
 if (fechasOk) document.querySelectorAll('.diaEmp').forEach(e => { e.textContent = DIAS[dE.getUTCDay()]; });
 if (fechasOk) { $('paso2').textContent = `Pedí hasta el ${DIAS[dC.getUTCDay()]}, ${hora12(horaC)}`; $('faqCierre').textContent = `${DIAS[dC.getUTCDay()]} a las ${hora12(horaC)}`; }
 
-$('fFresca').textContent = FECHA.fresca.corto + ' · ' + FECHA.fresca.hora;
-$('fEmpacada').textContent = FECHA.empacada.corto + ' · ' + FECHA.empacada.hora;
+$('fFresca').textContent = FECHA.fresca.corto + '\n' + FECHA.fresca.hora;
+$('fEmpacada').textContent = FECHA.empacada.corto + '\n' + FECHA.empacada.hora;
 const textoLimite = () => { $('fLimite').textContent = cerrado ? 'Pedidos cerrados por ahora. La próxima fecha sale en nuestras historias.' : 'Pedí hasta el ' + FECHA.limiteTexto;
 $('finde').classList.toggle('cerrado', cerrado); };
 textoLimite();
@@ -352,7 +354,7 @@ $('zona').insertAdjacentHTML('beforeend', ZONAS.map(([z, c], i) => `<option valu
 const tarjeta = p => `<article class="card${p.estrella ? ' estrella' : ''}">
   <div class="foto"><img src="img/${p.img}.webp" alt="${p.pizza ? 'Pizza ' : ''}${p.nombre}" width="640" height="640" loading="lazy">${p.estrella ? '<span class="sello etq">La estrella</span>' : ''}</div>
   <div class="cuerpo"><h3>${p.nombre}</h3><p class="desc">${p.desc}</p>
-  <div class="fila"><span class="precio">${col(p.precio)}</span><span data-ctl="${p.id}"></span></div></div></article>`;
+  <div class="fila"><span><span class="precio">${col(p.precio)}</span>${p.pizza ? '<span class="medida">30\u202fcm</span>' : ''}</span><span data-ctl="${p.id}"></span></div></div></article>`;
 $('gPizzas').innerHTML = PIZZAS.map(tarjeta).join('');
 $('gExtras').innerHTML = EXTRAS.map(tarjeta).join('');
 
