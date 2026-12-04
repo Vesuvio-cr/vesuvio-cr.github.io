@@ -118,6 +118,8 @@ textarea{min-height:84px;resize:vertical}
 .ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin-top:6px;font-size:14px}
 .ctl .paso button{width:40px;height:40px}
 .split{display:flex;align-items:center;gap:8px}
+.lin.sub{margin-top:8px;padding-top:8px;border-top:1px dashed var(--velo);font-weight:700}
+.ctl .split{min-width:0}.et{min-width:5.8em}
 .ubic{font-size:15px;margin:-6px 0 18px}
 .tot{display:flex;justify-content:space-between;gap:12px;padding-top:8px}
 .tot.grande{font:900 22px var(--serif);border-top:1.5px solid var(--azul);margin-top:8px;padding-top:12px}
@@ -402,8 +404,14 @@ const pintar = () => {
   let h = '';
   if (!c.items.length) h = `<p class="vacio">Todavía no escogiste nada. <a href="#menu">Ver el menú</a></p>`;
   else {
-    h = '<ul class="lista">' + c.items.map(i => `<li><div class="lin"><span>${i.n} × ${i.nombre}</span><span class="precio">${col(i.sub)}</span></div>
-      <div class="ctl"><span class="split">${mix && i.pizza ? 'Total ' : ''}<span class="paso"><button type="button" data-q="${i.id}" aria-label="Quitar una ${i.nombre}">−</button><output>${i.n}</output><button type="button" data-a="${i.id}" aria-label="Agregar otra ${i.nombre}">+</button></span></span>${mix && i.pizza ? `<span class="split">Empacadas <span class="paso"><button type="button" data-eq="${i.id}" aria-label="Una ${i.nombre} empacada menos">−</button><output>${i.e}</output><button type="button" data-ea="${i.id}" aria-label="Una ${i.nombre} empacada más">+</button></span></span>` : ''}</div></li>`).join('') + '</ul>';
+    const paso = (q, a, n, nom) => `<span class="paso"><button type="button" ${q} aria-label="Quitar una ${nom}">−</button><output>${n}</output><button type="button" ${a} aria-label="Agregar una ${nom}">+</button></span>`;
+    h = '<ul class="lista">' + c.items.map(i => (mix && i.pizza)
+      ? `<li><div class="lin"><strong>${i.nombre}</strong></div>
+         <div class="ctl"><span class="split"><span class="et">Frescas</span>${paso(`data-fq="${i.id}"`, `data-fa="${i.id}"`, i.n - i.e, i.nombre + ' fresca')}</span><span class="precio">${col((i.n - i.e) * i.precio)}</span></div>
+         <div class="ctl"><span class="split"><span class="et">Empacadas</span>${paso(`data-eq="${i.id}"`, `data-ea="${i.id}"`, i.e, i.nombre + ' empacada')}</span><span class="precio">${col(i.e * i.precio)}</span></div>
+         <div class="lin sub"><span>Total ${i.nombre}: ${i.n}</span><span class="precio">${col(i.sub)}</span></div></li>`
+      : `<li><div class="lin"><span>${i.n} × ${i.nombre}</span><span class="precio">${col(i.sub)}</span></div>
+         <div class="ctl">${paso(`data-q="${i.id}"`, `data-a="${i.id}"`, i.n, i.nombre)}</div></li>`).join('') + '</ul>';
     if (mix) h += `<p class="meta">Frescas: ${c.pizzas - c.emps} · Empacadas: ${c.emps}</p>`;
     if (emp) {
       h += `<div class="tot"><span>Envío</span><span class="precio">${c.envioTxt}</span></div>`;
@@ -414,8 +422,8 @@ const pintar = () => {
   }
   $('resumen').innerHTML = h;
   const n = c.items.reduce((a, i) => a + i.n, 0);
-  $('carrito').hidden = n === 0;
-  document.body.classList.toggle('con-carrito', n > 0);
+  $('carrito').hidden = n === 0 || enPedido;
+  document.body.classList.toggle('con-carrito', n > 0 && !enPedido);
   $('cTxt').innerHTML = `<b>${n} ${n === 1 ? 'producto' : 'productos'}</b> · <span class="precio">${col(c.total)}</span>`;
   $('enviar').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(mensaje(c));
   estadoBoton();
@@ -486,12 +494,20 @@ const estadoBoton = () => {
 
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-a]'), q = e.target.closest('[data-q]');
-  const ea = e.target.closest('[data-ea]'), eq = e.target.closest('[data-eq]');
-  if (ea || eq) {
-    const id = (ea || eq).dataset[ea ? 'ea' : 'eq'];
-    empq[id] = Math.min(cant[id] || 0, Math.max(0, (empq[id] || 0) + (ea ? 1 : -1)));
+  const ea = e.target.closest('[data-ea]'), eq = e.target.closest('[data-eq]'), fa = e.target.closest('[data-fa]'), fq = e.target.closest('[data-fq]');
+  const b = ea || eq || fa || fq;
+  if (b) {
+    const k = ea ? 'ea' : eq ? 'eq' : fa ? 'fa' : 'fq', id = b.dataset[k];
+    const n = cant[id] || 0, em = Math.min(empq[id] || 0, n), fr = n - em;
+    if (k === 'ea') { cant[id] = n + 1; empq[id] = em + 1; }
+    if (k === 'eq' && em > 0) { cant[id] = n - 1; empq[id] = em - 1; }
+    if (k === 'fa') cant[id] = n + 1;
+    if (k === 'fq' && fr > 0) cant[id] = n - 1;
+    if (!cant[id]) delete cant[id];
     guardar(); pintar();
-    const b = document.querySelector(`#resumen [data-${ea ? 'ea' : 'eq'}="${id}"]`); if (b) b.focus();
+    const otro = document.querySelector(`#resumen [data-${k}="${id}"]`) || $('resumen');
+    if (otro === $('resumen')) otro.setAttribute('tabindex', '-1');
+    otro.focus();
     return;
   }
   if (a || q) {
@@ -511,6 +527,11 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) revi
 $('form').addEventListener('submit', e => e.preventDefault());
 $('form').addEventListener('input', () => { pintar(); if (revisar().some(([err]) => !$(err).hidden)) validar(false); });
 $('form').addEventListener('change', pintar);
+let enPedido = false;
+if ('IntersectionObserver' in window) {
+  const obs = new IntersectionObserver(es => { enPedido = es[0].isIntersecting; pintar(); }, { rootMargin: '0px 0px -30% 0px' });
+  obs.observe($('pedido'));
+}
 pintar();
 }
 </script>
