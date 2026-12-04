@@ -355,7 +355,7 @@ if (fechasOk) { $('paso2').textContent = `${corto(dC)}, ${hora12(horaC)}`; $('fa
 
 $('fFresca').textContent = FECHA.fresca.corto + '\n' + FECHA.fresca.hora;
 $('fEmpacada').textContent = FECHA.empacada.corto + '\n' + FECHA.empacada.hora;
-const textoLimite = () => { $('fLimite').textContent = cerrado ? 'Pedidos cerrados por ahora. La próxima fecha sale en nuestras historias.' : 'Pedí hasta el ' + FECHA.limiteTexto;
+const textoLimite = () => { $('fLimite').textContent = cerrado ? 'Pedidos cerrados por ahora. La próxima fecha sale en nuestras historias.' : 'Tenés tiempo hasta el ' + FECHA.limiteTexto;
 $('finde').classList.toggle('cerrado', cerrado); };
 textoLimite();
 $('oFrescaT').textContent = FECHA.fresca.largo + ', ' + FECHA.fresca.hora + ' · Recogés en Zapote o mandás un Uber.';
