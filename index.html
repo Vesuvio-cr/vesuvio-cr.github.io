@@ -113,7 +113,12 @@ textarea{min-height:84px;resize:vertical}
 .err{color:var(--error);font-size:14px;font-weight:700;margin:6px 0 0}
 [aria-invalid=true]{border-color:var(--error)!important}
 .lista{list-style:none;margin:0;padding:0}
-.lista li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--velo)}
+.lista li{padding:10px 0;border-bottom:1px solid var(--velo)}
+.lin{display:flex;justify-content:space-between;gap:12px}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin-top:6px;font-size:14px}
+.ctl .paso button{width:40px;height:40px}
+.split{display:flex;align-items:center;gap:8px}
+.ubic{font-size:15px;margin:-6px 0 18px}
 .tot{display:flex;justify-content:space-between;gap:12px;padding-top:8px}
 .tot.grande{font:900 22px var(--serif);border-top:1.5px solid var(--azul);margin-top:8px;padding-top:12px}
 .tot.grande .precio{font-family:var(--sans)}
@@ -167,8 +172,8 @@ body.con-carrito{padding-bottom:84px}
     <img class="c" src="img/vesuvio-estrella.webp" alt="" width="640" height="640">
   </div>
   <ol class="pasos" aria-label="Así funciona">
-    <li><p class="etq">Estate pendiente</p><p class="t">Anunciamos cada fecha en historias</p></li>
-    <li><p class="etq">Reservá tu pizza</p><p class="t" id="paso2">Pedí hasta el jueves, 5:00 pm</p></li>
+    <li><p class="etq">Estate pendiente</p><p class="t">Revisá nuestras historias en <a href="https://www.instagram.com/vesuvio.cr/">Instagram</a></p></li>
+    <li><p class="etq">Último día para pedir</p><p class="t" id="paso2">Jueves, 5:00 pm</p></li>
     <li><p class="etq">Nos vemos el finde</p><p class="t">Frescas o empacadas al vacío</p></li>
   </ol>
   <a class="btn" href="#menu">Ver el menú <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
@@ -199,8 +204,9 @@ body.con-carrito{padding-bottom:84px}
         <div class="opciones">
           <label class="opcion"><input type="radio" name="modo" value="fresca" required><span><strong id="oFresca">Frescas</strong><span id="oFrescaT"></span></span></label>
           <label class="opcion"><input type="radio" name="modo" value="empacada"><span><strong id="oEmp">Empacadas al vacío</strong><span id="oEmpT"></span></span></label>
+          <label class="opcion"><input type="radio" name="modo" value="mixto"><span><strong>Frescas y empacadas</strong><span id="oMixT"></span></span></label>
         </div>
-        <p class="err" id="eModo" hidden>Escogé si las querés frescas o empacadas.</p>
+        <p class="err" id="eModo" hidden>Escogé cómo querés tus pizzas.</p>
       </fieldset>
       <div id="bFresca" hidden>
         <fieldset>
@@ -211,6 +217,7 @@ body.con-carrito{padding-bottom:84px}
           </div>
           <p class="err" id="eRetiro" hidden>Contanos si pasás vos o mandás un Uber.</p>
         </fieldset>
+        <p class="ubic">Dirección: Condominios Torre Blanca, Zapote · <a href="https://www.google.com/maps/search/?api=1&amp;query=Condominios%20Torre%20Blanca%2C%20Zapote%2C%20San%20Jos%C3%A9" target="_blank" rel="noopener">Google Maps</a> · <a href="https://waze.com/ul?q=Condominios%20Torre%20Blanca%20Zapote&amp;navigate=yes" target="_blank" rel="noopener">Waze</a></p>
         <div class="campo"><label class="lbl" for="hora">Hora aproximada</label>
           <select id="hora"><option value="">Escogé una hora</option><option>6:00 pm</option><option>6:30 pm</option><option>7:00 pm</option><option>7:30 pm</option><option>8:00 pm</option><option>8:30 pm</option></select>
           <p class="err" id="eHora" hidden>Escogé a qué hora pasás o llega tu Uber.</p></div>
@@ -238,6 +245,7 @@ body.con-carrito{padding-bottom:84px}
       <p class="lbl">Resumen</p>
       <div id="resumen"></div>
       <p class="err" id="eVacio" hidden>Agregá al menos una pizza o un frasco.</p>
+      <p class="err" id="eMix" hidden>Marcá cuántas pizzas querés empacadas (y que quede al menos una fresca).</p>
       <p class="ayuda" id="falta" style="text-align:center;font-weight:700" aria-live="polite"></p>
       <a class="btn enviar" id="enviar" href="https://wa.me/50685703467" target="_blank" rel="noopener">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8A9 9 0 1 1 7.8 20.3L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>
@@ -254,8 +262,9 @@ body.con-carrito{padding-bottom:84px}
   <details><summary>¿Hasta cuándo puedo pedir?</summary><p>Hasta el <span id="faqCierre">jueves a las 5:00 pm</span> de la semana de entrega. Es preventa: no hay límite de pizzas, pero después del jueves ya no recibimos pedidos.</p></details>
   <details><summary>¿Cómo pago?</summary><p>Por SINPE Móvil al 8570 3467, cuando te confirmemos el pedido por WhatsApp.</p></details>
   <details><summary>¿Qué diferencia hay entre frescas y empacadas?</summary><p>Las frescas salen del horno y las recogés (o mandás un Uber) de 6:00 pm a 9:00 pm. Las empacadas son las mismas pizzas, cocinadas y selladas al vacío, para que las calentés en casa; te las llevamos el <span class="diaEmp">día de entrega</span> de 12:00 pm a 4:00 pm.</p></details>
+  <details><summary>¿Puedo pedir frescas y empacadas juntas?</summary><p>Sí. Escogé “Frescas y empacadas” en tu pedido, marcá cuáles querés empacadas y recogés todo junto el día de las frescas.</p></details>
   <details><summary>¿Cómo caliento las empacadas?</summary><p>Precalentá el horno a 200 °C (400 °F) y horneá de 12 a 17 minutos, o hasta el punto que te guste.</p></details>
-  <details><summary>¿A dónde llegan y cuánto cuesta el envío?</summary><p>El <span class="diaEmp">día de entrega</span> llevamos las empacadas a zonas a unos 7 km de Zapote: Los Yoses, San Pedro, Curridabat y San Francisco (₡1&#8239;500); La Sabana, Rohrmoser y Tres Ríos (₡2&#8239;500). Con 3 pizzas o más, el envío es gratis. ¿Otra zona cercana? Escribinos y te confirmamos.</p></details>
+  <details><summary>¿A dónde llegan y cuánto cuesta el envío?</summary><p>El <span class="diaEmp">día de entrega</span> llevamos las empacadas a zonas a unos 7 km de Zapote: Los Yoses, San Pedro, Curridabat y San Francisco (₡1&#8239;500); La Sabana, Rohrmoser y Tres Ríos (₡2&#8239;500). Con compras de ₡22&#8239;500 o más, el envío es gratis. ¿Otra zona cercana? Escribinos y te confirmamos.</p></details>
 </section>
 </main>
 
@@ -265,7 +274,8 @@ body.con-carrito{padding-bottom:84px}
     <img src="img/logo-tipografico-crema.png" alt="Vesuvio · Pizza napolitana" width="520" height="102" style="width:min(300px,70vw);height:auto">
     <p style="margin:0">Zapote, San José · Pedidos por WhatsApp <a href="https://wa.me/50685703467">8570 3467</a></p>
     <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
-      <a class="btn" href="https://waze.com/ul?q=Condominios%20Torre%20Blanca%20Zapote&amp;navigate=yes">Cómo llegar en Waze</a>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Condominios%20Torre%20Blanca%2C%20Zapote%2C%20San%20Jos%C3%A9">Google Maps</a>
+      <a class="btn" href="https://waze.com/ul?q=Condominios%20Torre%20Blanca%20Zapote&amp;navigate=yes">Waze</a>
       <a class="btn claro" href="https://www.instagram.com/vesuvio.cr/">Instagram</a>
     </div>
   </div>
@@ -292,7 +302,7 @@ const HORA_EMPACADAS = '12:00 pm a 4:00 pm';
 /* ========================================= */
 const PRECIO_PIZZA = 7500;
 const WHATSAPP = '50685703467';
-const ENVIO_GRATIS_DESDE = 3;
+const ENVIO_GRATIS_DESDE = 22500; // en colones: compras de este monto o más tienen envío gratis
 /* ======================================== */
 
 const PIZZAS = [
@@ -317,9 +327,9 @@ const TODO = [...PIZZAS, ...EXTRAS];
 const $ = id => document.getElementById(id);
 const col = n => '₡' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 
-let cant = {};
-try { cant = JSON.parse(localStorage.getItem('vesuvio-pedido') || '{}') || {}; } catch (e) { cant = {}; }
-const guardar = () => { try { localStorage.setItem('vesuvio-pedido', JSON.stringify(cant)); } catch (e) {} };
+let cant = {}, empq = {};
+try { cant = JSON.parse(localStorage.getItem('vesuvio-pedido') || '{}') || {}; empq = JSON.parse(localStorage.getItem('vesuvio-empacadas') || '{}') || {}; } catch (e) { cant = {}; empq = {}; }
+const guardar = () => { Object.keys(empq).forEach(k => { empq[k] = Math.min(empq[k], cant[k] || 0); if (!empq[k]) delete empq[k]; }); try { localStorage.setItem('vesuvio-pedido', JSON.stringify(cant)); localStorage.setItem('vesuvio-empacadas', JSON.stringify(empq)); } catch (e) {} };
 
 const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -339,7 +349,7 @@ FECHA.limiteTexto = fechasOk ? `${DIAS[dC.getUTCDay()]} ${dC.getUTCDate()} de ${
 const estaCerrado = () => !FECHA.abierto || !fechasOk || Date.now() >= cierreMs;
 let cerrado = estaCerrado();
 if (fechasOk) document.querySelectorAll('.diaEmp').forEach(e => { e.textContent = DIAS[dE.getUTCDay()]; });
-if (fechasOk) { $('paso2').textContent = `Pedí hasta el ${DIAS[dC.getUTCDay()]}, ${hora12(horaC)}`; $('faqCierre').textContent = `${DIAS[dC.getUTCDay()]} a las ${hora12(horaC)}`; }
+if (fechasOk) { $('paso2').textContent = `${corto(dC)}, ${hora12(horaC)}`; $('faqCierre').textContent = `${DIAS[dC.getUTCDay()]} a las ${hora12(horaC)}`; }
 
 $('fFresca').textContent = FECHA.fresca.corto + '\n' + FECHA.fresca.hora;
 $('fEmpacada').textContent = FECHA.empacada.corto + '\n' + FECHA.empacada.hora;
@@ -347,7 +357,8 @@ const textoLimite = () => { $('fLimite').textContent = cerrado ? 'Pedidos cerrad
 $('finde').classList.toggle('cerrado', cerrado); };
 textoLimite();
 $('oFrescaT').textContent = FECHA.fresca.largo + ', ' + FECHA.fresca.hora + ' · Recogés en Zapote o mandás un Uber.';
-$('oEmpT').textContent = FECHA.empacada.largo + ', ' + FECHA.empacada.hora + ' · Te las llevamos para calentar en casa.';
+$('oEmpT').textContent = FECHA.empacada.largo + ', ' + FECHA.empacada.hora + ' · Te las llevamos para calentar en casa. Envío gratis desde ' + col(ENVIO_GRATIS_DESDE) + '.';
+$('oMixT').textContent = FECHA.fresca.largo + ', ' + FECHA.fresca.hora + ' · Unas para comer ya y otras selladas para después. Recogés todo junto.';
 $('pUnit').textContent = col(PRECIO_PIZZA);
 $('zona').insertAdjacentHTML('beforeend', ZONAS.map(([z, c], i) => `<option value="${i}">${z}${c ? ' · ' + col(c) : ' · te confirmamos'}</option>`).join(''));
 
@@ -368,32 +379,36 @@ const modo = () => (document.querySelector('input[name=modo]:checked') || {}).va
 const retiro = () => (document.querySelector('input[name=retiro]:checked') || {}).value || '';
 const wazeOk = () => { const v = $('waze').value.trim(); return !v || /^https?:\/\/\S*waze\.com\S*$/i.test(v); };
 const calcular = () => {
-  const items = TODO.filter(p => cant[p.id] > 0).map(p => ({ ...p, n: cant[p.id], sub: cant[p.id] * p.precio }));
+  const items = TODO.filter(p => cant[p.id] > 0).map(p => ({ ...p, n: cant[p.id], e: p.pizza ? Math.min(empq[p.id] || 0, cant[p.id]) : 0, sub: cant[p.id] * p.precio }));
   const pizzas = items.filter(i => i.pizza).reduce((a, i) => a + i.n, 0);
   const subtotal = items.reduce((a, i) => a + i.sub, 0);
   let envio = 0, envioTxt = '';
   if (modo() === 'empacada') {
     const z = ZONAS[$('zona').value];
-    if (pizzas >= ENVIO_GRATIS_DESDE) { envio = 0; envioTxt = 'Gratis'; }
+    if (subtotal >= ENVIO_GRATIS_DESDE) { envio = 0; envioTxt = 'Gratis'; }
     else if (!z) { envioTxt = 'Escogé tu zona'; envio = null; }
     else if (z[1] == null) { envioTxt = 'Te lo confirmamos'; envio = null; }
     else { envio = z[1]; envioTxt = col(envio); }
   }
-  return { items, pizzas, subtotal, envio, envioTxt, total: subtotal + (envio || 0) };
+  const emps = items.reduce((a, i) => a + i.e, 0);
+  return { items, pizzas, emps, subtotal, envio, envioTxt, total: subtotal + (envio || 0) };
 };
 
 const pintar = () => {
   document.querySelectorAll('[data-ctl]').forEach(el => { el.innerHTML = control(TODO.find(p => p.id === el.dataset.ctl)); });
   const c = calcular(), emp = modo() === 'empacada';
-  $('bFresca').hidden = modo() !== 'fresca'; $('bEmp').hidden = !emp;
+  const mix = modo() === 'mixto';
+  $('bFresca').hidden = !(modo() === 'fresca' || mix); $('bEmp').hidden = !emp;
   let h = '';
   if (!c.items.length) h = `<p class="vacio">Todavía no escogiste nada. <a href="#menu">Ver el menú</a></p>`;
   else {
-    h = '<ul class="lista">' + c.items.map(i => `<li><span>${i.n} × ${i.nombre}</span><span class="precio">${col(i.sub)}</span></li>`).join('') + '</ul>';
+    h = '<ul class="lista">' + c.items.map(i => `<li><div class="lin"><span>${i.n} × ${i.nombre}</span><span class="precio">${col(i.sub)}</span></div>
+      <div class="ctl"><span class="split">${mix && i.pizza ? 'Total ' : ''}<span class="paso"><button type="button" data-q="${i.id}" aria-label="Quitar una ${i.nombre}">−</button><output>${i.n}</output><button type="button" data-a="${i.id}" aria-label="Agregar otra ${i.nombre}">+</button></span></span>${mix && i.pizza ? `<span class="split">Empacadas <span class="paso"><button type="button" data-eq="${i.id}" aria-label="Una ${i.nombre} empacada menos">−</button><output>${i.e}</output><button type="button" data-ea="${i.id}" aria-label="Una ${i.nombre} empacada más">+</button></span></span>` : ''}</div></li>`).join('') + '</ul>';
+    if (mix) h += `<p class="meta">Frescas: ${c.pizzas - c.emps} · Empacadas: ${c.emps}</p>`;
     if (emp) {
       h += `<div class="tot"><span>Envío</span><span class="precio">${c.envioTxt}</span></div>`;
-      const falta = ENVIO_GRATIS_DESDE - c.pizzas;
-      h += `<p class="meta">${falta > 0 ? `Te ${falta === 1 ? 'falta 1 pizza' : 'faltan ' + falta + ' pizzas'} para el envío gratis.` : 'Tu envío es gratis.'}</p><div class="barra" aria-hidden="true"><i style="width:${Math.min(100, Math.round(c.pizzas / ENVIO_GRATIS_DESDE * 100))}%"></i></div>`;
+      const falta = ENVIO_GRATIS_DESDE - c.subtotal;
+      h += `<p class="meta">${falta > 0 ? `Te faltan ${col(falta)} para el envío gratis.` : 'Tu envío es gratis.'}</p><div class="barra" aria-hidden="true"><i style="width:${Math.min(100, Math.round(c.subtotal / ENVIO_GRATIS_DESDE * 100))}%"></i></div>`;
     }
     h += `<div class="tot grande"><span>Total</span><span class="precio">${col(c.total)}${c.envio == null && emp ? ' + envío' : ''}</span></div>`;
   }
@@ -408,9 +423,14 @@ const pintar = () => {
 };
 
 const mensaje = c => {
-  const emp = modo() === 'empacada';
+  const emp = modo() === 'empacada', mix = modo() === 'mixto';
   const L = ['Hola Vesuvio, quiero hacer un pedido.', ''];
-  c.items.forEach(i => L.push(`${i.n} × ${i.nombre} — ${col(i.sub)}`));
+  if (mix) {
+    const fr = c.items.filter(i => i.pizza && i.n - i.e > 0), em = c.items.filter(i => i.e > 0), ex = c.items.filter(i => !i.pizza);
+    if (fr.length) { L.push('*Frescas:*'); fr.forEach(i => L.push(`${i.n - i.e} × ${i.nombre} — ${col((i.n - i.e) * i.precio)}`)); }
+    if (em.length) { L.push('*Empacadas al vacío:*'); em.forEach(i => L.push(`${i.e} × ${i.nombre} — ${col(i.e * i.precio)}`)); }
+    if (ex.length) { L.push('*Para acompañar:*'); ex.forEach(i => L.push(`${i.n} × ${i.nombre} — ${col(i.sub)}`)); }
+  } else c.items.forEach(i => L.push(`${i.n} × ${i.nombre} — ${col(i.sub)}`));
   L.push('');
   if (emp) {
     const z = ZONAS[$('zona').value];
@@ -419,7 +439,7 @@ const mensaje = c => {
     if ($('waze').value.trim()) L.push(`Waze: ${$('waze').value.trim()}`);
     L.push(`Envío: ${c.envioTxt}`);
   } else {
-    L.push(`*Frescas*, ${FECHA.fresca.largo.toLowerCase()}`);
+    L.push(mix ? `*Frescas y empacadas*, recojo todo el ${FECHA.fresca.largo.toLowerCase()}` : `*Frescas*, ${FECHA.fresca.largo.toLowerCase()}`);
     L.push(`${retiro()} cerca de las ${$('hora').value}`);
   }
   L.push(`*Total: ${col(c.total)}${c.envio == null && emp ? ' + envío' : ''}*`, '');
@@ -431,10 +451,11 @@ const mensaje = c => {
 
 const marcar = (campo, err, mal) => { $(err).hidden = !mal; if (campo) $(campo).setAttribute('aria-invalid', mal ? 'true' : 'false'); return mal; };
 const revisar = () => {
-  const c = calcular(), m = modo(), emp = m === 'empacada', fr = m === 'fresca';
+  const c = calcular(), m = modo(), emp = m === 'empacada', fr = m === 'fresca' || m === 'mixto';
   return [
     ['eVacio', null, !c.items.length, 'tus pizzas'],
-    ['eModo', null, !m, 'frescas o empacadas'],
+    ['eModo', null, !m, 'cómo las querés'],
+    ['eMix', null, m === 'mixto' && c.pizzas > 0 && (c.emps === 0 || c.emps === c.pizzas), 'cuáles van empacadas'],
     ['eRetiro', null, fr && !retiro(), 'quién las recoge'],
     ['eHora', 'hora', fr && !$('hora').value, 'la hora'],
     ['eZona', 'zona', emp && $('zona').value === '', 'tu zona'],
@@ -450,6 +471,7 @@ const validar = (enfocar = true) => {
     const [err, campo] = primero;
     if (campo) $(campo).focus();
     else if (err === 'eVacio') $('menu').scrollIntoView();
+    else if (err === 'eMix') $('resumen').scrollIntoView({ block: 'center' });
     else { $(err).scrollIntoView({ block: 'center' }); const r1 = $(err).closest('fieldset').querySelector('input'); if (r1) r1.focus(); }
   }
   return !primero;
@@ -464,13 +486,22 @@ const estadoBoton = () => {
 
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-a]'), q = e.target.closest('[data-q]');
+  const ea = e.target.closest('[data-ea]'), eq = e.target.closest('[data-eq]');
+  if (ea || eq) {
+    const id = (ea || eq).dataset[ea ? 'ea' : 'eq'];
+    empq[id] = Math.min(cant[id] || 0, Math.max(0, (empq[id] || 0) + (ea ? 1 : -1)));
+    guardar(); pintar();
+    const b = document.querySelector(`#resumen [data-${ea ? 'ea' : 'eq'}="${id}"]`); if (b) b.focus();
+    return;
+  }
   if (a || q) {
-    const id = (a || q).dataset[a ? 'a' : 'q'];
+    const id = (a || q).dataset[a ? 'a' : 'q'], enResumen = !!(a || q).closest('#resumen');
     cant[id] = Math.max(0, (cant[id] || 0) + (a ? 1 : -1));
     if (!cant[id]) delete cant[id];
     guardar(); pintar();
-    const nuevo = document.querySelector(`[data-ctl="${id}"] [data-a]`) || document.querySelector(`[data-ctl="${id}"] button`);
-    if (nuevo) nuevo.focus();
+    const donde = enResumen ? `#resumen` : `[data-ctl="${id}"]`;
+    const nuevo = document.querySelector(`${donde} [data-${a ? 'a' : 'q'}="${id}"]`) || document.querySelector(`${donde} [data-a="${id}"]`) || (enResumen ? $('resumen') : null);
+    if (nuevo) { if (nuevo === $('resumen')) nuevo.setAttribute('tabindex', '-1'); nuevo.focus(); }
   }
 });
 const revisarCierre = () => { const antes = cerrado; cerrado = estaCerrado(); if (cerrado !== antes) { textoLimite(); pintar(); } };
