@@ -86,8 +86,8 @@ section.band{padding-top:clamp(64px,9vw,112px)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px}
 .card{background:var(--papel);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;border:1.5px solid transparent}
 .card.estrella{border-color:var(--azul)}
-.card .foto{position:relative;padding:14px 14px 0}
-.card .foto img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,54,127,.16))}
+.card .foto{position:relative;background:#EEEDF0}
+.card .foto img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 .card .sello{position:absolute;left:14px;top:14px;z-index:1;background:var(--oro);color:var(--azul);border-radius:999px;padding:6px 12px}
 .card .cuerpo{padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card h3{font-weight:700;font-size:21px;line-height:1.15}
@@ -155,7 +155,7 @@ footer .btn.claro:hover{background:var(--azul2)}
 .wa{position:fixed;right:16px;bottom:16px;z-index:19;width:56px;height:56px;border-radius:999px;background:var(--azul);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,54,127,.3);transition:translate .35s cubic-bezier(.16,1,.3,1)}
 body.con-carrito .wa{translate:0 -76px}
 body.con-carrito{padding-bottom:84px}
-@media(max-width:560px){.grid{gap:14px}.card:not(.estrella){display:grid;grid-template-columns:118px minmax(0,1fr);align-items:stretch}.card:not(.estrella) .foto{padding:10px 0 10px 10px;align-self:center}.card:not(.estrella) .foto img{width:108px}.card:not(.estrella) .cuerpo{padding:12px 12px 12px 14px;gap:4px}.card:not(.estrella) h3{font-size:18px}.card:not(.estrella) .desc{font-size:14.5px}.card:not(.estrella) .fila{margin-top:4px}.top nav a:not(:last-child){display:none}.finde>div{padding:14px}.pasos .t{font-size:12.5px}}
+@media(max-width:560px){.grid{gap:14px}.card:not(.estrella){display:grid;grid-template-columns:118px minmax(0,1fr);align-items:stretch}.card:not(.estrella) .foto img{width:118px;height:100%;min-height:118px;aspect-ratio:auto;object-fit:cover}.card:not(.estrella) .cuerpo{padding:12px 12px 12px 14px;gap:4px}.card:not(.estrella) h3{font-size:18px}.card:not(.estrella) .desc{font-size:14.5px}.card:not(.estrella) .fila{margin-top:4px}.top nav a:not(:last-child){display:none}.finde>div{padding:14px}.pasos .t{font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -318,7 +318,7 @@ const PIZZAS = [
   { id: 'pepperoni', nombre: 'Pepperoni', desc: 'Salsa de tomate, queso mozzarella y pepperoni.', img: 'pepperoni' },
   { id: 'hawaiana', nombre: 'Hawaiana', desc: 'Salsa de tomate, queso mozzarella, jamón y piña con romero.', img: 'hawaiana' },
   { id: 'jamon', nombre: 'Jamón y Hongos', desc: 'Salsa de tomate, queso mozzarella, jamón y hongos.', img: 'jamon-hongos' }
-].map(p => ({ ...p, precio: PRECIO_PIZZA, pizza: true }));
+].map(p => ({ ...p, foto: 'foto-' + p.img, precio: PRECIO_PIZZA, pizza: true }));
 const EXTRAS = [
   { id: 'chili', nombre: 'Chili Crisp', desc: 'Aceite con chile crujiente. Con picante todo es más emocionante.', img: 'chili-crisp', precio: 5000 },
   { id: 'honey', nombre: 'Spicy Honey', desc: 'Miel picante para el borde de la pizza (y para todo lo demás).', img: 'spicy-honey', precio: 5000 }
@@ -367,7 +367,7 @@ $('pUnit').textContent = col(PRECIO_PIZZA);
 $('zona').insertAdjacentHTML('beforeend', ZONAS.map(([z, c], i) => `<option value="${i}">${z}${c ? ' · ' + col(c) : ' · te confirmamos'}</option>`).join(''));
 
 const tarjeta = p => `<article class="card${p.estrella ? ' estrella' : ''}">
-  <div class="foto"><img src="img/${p.img}.webp" alt="${p.pizza ? 'Pizza ' : ''}${p.nombre}" width="640" height="640" loading="lazy">${p.estrella ? '<span class="sello etq">La estrella</span>' : ''}</div>
+  <div class="foto"><img src="img/${p.foto || p.img}.webp" alt="${p.pizza ? 'Pizza ' : ''}${p.nombre}" width="600" height="600" loading="lazy">${p.estrella ? '<span class="sello etq">La estrella</span>' : ''}</div>
   <div class="cuerpo"><h3>${p.nombre}</h3><p class="desc">${p.desc}</p>
   <div class="fila"><span><span class="precio">${col(p.precio)}</span>${p.pizza ? '<span class="medida">30\u202fcm</span>' : ''}</span><span data-ctl="${p.id}"></span></div></div></article>`;
 $('gPizzas').innerHTML = PIZZAS.map(tarjeta).join('');
