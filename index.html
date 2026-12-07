@@ -312,15 +312,15 @@ const ENVIO_GRATIS_DESDE = 22500; // en colones: compras de este monto o más ti
 const PIZZAS = [
   { id: 'vesuvio', nombre: 'Vesuvio', desc: 'Salsa de tomate, queso mozzarella, chorizo con manzana verde y cebolla caramelizada.', img: 'vesuvio-estrella', estrella: true, sello: 'La estrella' },
   { id: 'smoky', nombre: 'Smoky Hell', desc: 'Salsa de tomate, queso mozzarella, tocino crocante, cebolla caramelizada y aderezo chipotle.', img: 'smoky-hell', sello: 'De temporada' },
+  { id: 'silvestre', nombre: 'La Silvestre', desc: 'Base blanca, queso mozzarella y hongos salteados con tomillo.', img: 'la-silvestre', sello: 'Nueva' },
+  { id: 'garlic', nombre: 'Garlic Crush', desc: 'Salsa de tomate, queso mozzarella, ajos confitados y chorizo.', img: 'garlic-crush', sello: 'Nueva' },
   { id: 'otono', nombre: 'Otoño Rústico', desc: 'Base de ayote, queso mozzarella, ricotta y tocino crujiente.', img: 'otono-rustico' },
   { id: 'dama', nombre: 'Dama Verde', desc: 'Base de pesto, queso mozzarella, mortadella con aceitunas y pistachos.', img: 'dama-verde' },
   { id: 'margherita', nombre: 'Margherita', desc: 'Salsa de tomate, queso mozzarella fresco, tomate cherry y pesto.', img: 'margherita' },
   { id: 'suprema', nombre: 'Suprema', desc: 'Salsa de tomate, queso mozzarella, chile dulce, cebolla y chorizo.', img: 'suprema' },
   { id: 'pepperoni', nombre: 'Pepperoni', desc: 'Salsa de tomate, queso mozzarella y pepperoni.', img: 'pepperoni' },
   { id: 'hawaiana', nombre: 'Hawaiana', desc: 'Salsa de tomate, queso mozzarella, jamón y piña con romero.', img: 'hawaiana' },
-  { id: 'jamon', nombre: 'Jamón y Hongos', desc: 'Salsa de tomate, queso mozzarella, jamón y hongos.', img: 'jamon-hongos' },
-  { id: 'silvestre', nombre: 'La Silvestre', desc: 'Base blanca, queso mozzarella y hongos salteados con tomillo.', img: 'la-silvestre' },
-  { id: 'garlic', nombre: 'Garlic Crush', desc: 'Salsa de tomate, queso mozzarella, ajos confitados y chorizo.', img: 'garlic-crush' }
+  { id: 'jamon', nombre: 'Jamón y Hongos', desc: 'Salsa de tomate, queso mozzarella, jamón y hongos.', img: 'jamon-hongos' }
 ].map(p => ({ ...p, foto: 'foto-' + p.img, precio: PRECIO_PIZZA, pizza: true }));
 const EXTRAS = [
   { id: 'chili', nombre: 'Chili Crisp', desc: 'Aceite con chile crujiente. Con picante todo es más emocionante.', img: 'chili-crisp', precio: 5000 },
