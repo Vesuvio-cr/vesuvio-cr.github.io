@@ -374,7 +374,7 @@ $('oMixT').textContent = FECHA.fresca.largo + ', ' + FECHA.fresca.hora + ' · Un
 $('pUnit').textContent = col(PRECIO_PIZZA);
 $('zona').insertAdjacentHTML('beforeend', ZONAS.map(([z, c], i) => `<option value="${i}">${z}${c ? ' · ' + col(c) : ' · te confirmamos'}</option>`).join(''));
 
-const LLAMA = '<span class="llama" title="Picante"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12.6 1.8c.7 3.3-.6 5.3-2.3 7.2C8.6 10.9 6.6 13 6.6 16a5.6 5.6 0 0 0 11.2 0c0-2.9-1.4-4.9-2.9-6.6-.2 1.6-1 2.8-2.2 3.4.6-3.9-.1-8-0.1-11z"/><path fill="#F9F3E8" d="M12.2 21.2a2.6 2.6 0 0 1-2.6-2.6c0-1.6 1.1-2.6 2-3.7.2 1 .8 1.6 1.5 1.9-.1-1.2.3-2.3.9-3 .8 1.2 1.8 2.6 1.8 4.4a2.6 2.6 0 0 1-2.6 3z"/></svg><span class="sr">Picante</span></span>';
+const LLAMA = '<span class="llama" title="Picante"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12.6 1.8c.7 3.3-.6 5.3-2.3 7.2C8.6 10.9 6.6 13 6.6 16a5.6 5.6 0 0 0 11.2 0c0-2.9-1.4-4.9-2.9-6.6-.2 1.6-1 2.8-2.2 3.4.6-3.9-.1-8-0.1-11z"/><path fill="#F9F3E8" d="M12.2 21.2a2.6 2.6 0 0 1-2.6-2.6c0-1.6 1.1-2.6 2-3.7.2 1 .8 1.6 1.5 1.9-.1-1.2.3-2.3.9-3 .8 1.2 1.8 2.6 1.8 4.4a2.6 2.6 0 0 1-2.6 3z"/></svg><span class="sr">Picante</span></span>';
 const tarjeta = p => `<article class="card${p.estrella ? ' estrella' : ''}">
   <div class="foto"><img src="img/${p.foto || p.img}.webp" alt="${p.pizza ? 'Pizza ' : ''}${p.nombre}" width="600" height="600" loading="lazy">${p.sello ? `<span class="sello etq">${p.sello}</span>` : ''}</div>
   <div class="cuerpo"><h3>${p.nombre}${p.picante ? LLAMA : ''}</h3><p class="desc">${p.desc}</p>
