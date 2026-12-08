@@ -306,6 +306,10 @@ const HORA_EMPACADAS = '12:00 pm a 4:00 pm';
 /* ========================================= */
 const PRECIO_PIZZA = 7500;
 const WHATSAPP = '50685703467';
+const UBIC = {
+  waze: 'https://waze.com/ul?q=Condominios%20Torre%20Blanca%20Zapote&navigate=yes',
+  maps: 'https://www.google.com/maps/search/?api=1&query=Condominios%20Torre%20Blanca%2C%20Zapote%2C%20San%20Jos%C3%A9'
+};
 const ENVIO_GRATIS_DESDE = 22500; // en colones: compras de este monto o más tienen envío gratis
 /* ======================================== */
 
@@ -454,6 +458,7 @@ const mensaje = c => {
   } else {
     L.push(mix ? `*Frescas y empacadas*, recojo todo el ${FECHA.fresca.largo.toLowerCase()}` : `*Frescas*, ${FECHA.fresca.largo.toLowerCase()}`);
     L.push(`${retiro()} cerca de las ${$('hora').value}`);
+    L.push('', '*Dirección para recoger:* Condominios Torre Blanca, Zapote', `Waze: ${UBIC.waze}`, `Google Maps: ${UBIC.maps}`, '');
   }
   L.push(`*Total: ${col(c.total)}${c.envio == null && emp ? ' + envío' : ''}*`, '');
   L.push(`Nombre: ${$('nombre').value.trim() || '-'}`);
