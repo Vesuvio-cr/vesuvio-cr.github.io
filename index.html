@@ -458,7 +458,7 @@ const mensaje = c => {
   } else {
     L.push(mix ? `*Frescas y empacadas*, recojo todo el ${FECHA.fresca.largo.toLowerCase()}` : `*Frescas*, ${FECHA.fresca.largo.toLowerCase()}`);
     L.push(`${retiro()} cerca de las ${$('hora').value}`);
-    L.push('', '*Dirección para recoger:* Condominios Torre Blanca, Zapote', `Waze: ${UBIC.waze}`, `Google Maps: ${UBIC.maps}`, '');
+    L.push('', '*Dirección para recoger:*', 'Condominios Torre Blanca, Zapote', '', '*Waze:*', UBIC.waze, '', '*Google Maps:*', UBIC.maps, '');
   }
   L.push(`*Total: ${col(c.total)}${c.envio == null && emp ? ' + envío' : ''}*`, '');
   L.push(`Nombre: ${$('nombre').value.trim() || '-'}`);
