@@ -6,6 +6,9 @@
 <title>Vesuvio · Pizza napolitana</title>
 <meta name="description" content="Pizza napolitana de 30 cm con combinaciones fuera de lo común en Zapote, San José. Frescas para recoger o empacadas al vacío con entrega a domicilio. Pedidos por WhatsApp.">
 <meta name="theme-color" content="#004AAD">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N5ETFQHS8H"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-N5ETFQHS8H');</script>
 <link rel="canonical" href="https://vesuvio-cr.github.io/">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="icon-512.png" sizes="512x512" type="image/png">
@@ -283,6 +286,7 @@ body.con-carrito{padding-bottom:84px}
       <a class="btn" href="https://waze.com/ul?q=Condominios%20Torre%20Blanca%20Zapote&amp;navigate=yes">Waze</a>
       <a class="btn claro" href="https://www.instagram.com/vesuvio.cr/">Instagram</a>
     </div>
+    <p style="margin:0;font-size:13px;opacity:1">Usamos Google Analytics para contar visitas y mejorar la página.</p>
   </div>
 </footer>
 
@@ -368,6 +372,9 @@ $('fEmpacada').textContent = FECHA.empacada.corto + '\n' + FECHA.empacada.hora;
 const textoLimite = () => { $('fLimite').textContent = cerrado ? 'Pedidos cerrados por ahora. La próxima fecha sale en nuestras historias.' : 'Tenés tiempo hasta el ' + FECHA.limiteTexto;
 $('finde').classList.toggle('cerrado', cerrado); };
 textoLimite();
+const medir = (ev, p) => { try { if (window.gtag) gtag('event', ev, p || {}); } catch (e) {} };
+const itemGA = (p, extra) => ({ item_id: p.id, item_name: p.nombre, item_category: p.pizza ? 'Pizza' : 'Para acompañar', price: p.precio, quantity: 1, ...(extra || {}) });
+if (cerrado) medir('visita_con_pedidos_cerrados');
 $('oFrescaT').textContent = FECHA.fresca.largo + ', ' + FECHA.fresca.hora + ' · Recogés en Zapote o mandás un Uber.';
 $('oEmpT').textContent = FECHA.empacada.largo + ', ' + FECHA.empacada.hora + ' · Te las llevamos para calentar en casa. Envío gratis desde ' + col(ENVIO_GRATIS_DESDE) + '.';
 $('oMixT').textContent = FECHA.fresca.largo + ', ' + FECHA.fresca.hora + ' · Unas para comer ya y otras selladas para después. Recogés todo junto.';
@@ -511,6 +518,9 @@ document.addEventListener('click', e => {
   if (b) {
     const k = ea ? 'ea' : eq ? 'eq' : fa ? 'fa' : 'fq', id = b.dataset[k];
     const n = cant[id] || 0, em = Math.min(empq[id] || 0, n), fr = n - em;
+    const prodGA = TODO.find(x => x.id === id);
+    if (k === 'ea' || k === 'fa') medir('add_to_cart', { currency: 'CRC', value: prodGA.precio, items: [itemGA(prodGA, { item_variant: k === 'ea' ? 'Empacada' : 'Fresca' })] });
+    if ((k === 'eq' && em > 0) || (k === 'fq' && fr > 0)) medir('remove_from_cart', { currency: 'CRC', value: prodGA.precio, items: [itemGA(prodGA, { item_variant: k === 'eq' ? 'Empacada' : 'Fresca' })] });
     if (k === 'ea') { cant[id] = n + 1; empq[id] = em + 1; }
     if (k === 'eq' && em > 0) { cant[id] = n - 1; empq[id] = em - 1; }
     if (k === 'fa') cant[id] = n + 1;
@@ -524,6 +534,8 @@ document.addEventListener('click', e => {
   }
   if (a || q) {
     const id = (a || q).dataset[a ? 'a' : 'q'], enResumen = !!(a || q).closest('#resumen');
+    const prodGA = TODO.find(x => x.id === id);
+    if (a || cant[id] > 0) medir(a ? 'add_to_cart' : 'remove_from_cart', { currency: 'CRC', value: prodGA.precio, items: [itemGA(prodGA)] });
     cant[id] = Math.max(0, (cant[id] || 0) + (a ? 1 : -1));
     if (!cant[id]) delete cant[id];
     guardar(); pintar();
@@ -533,7 +545,16 @@ document.addEventListener('click', e => {
   }
 });
 const revisarCierre = () => { const antes = cerrado; cerrado = estaCerrado(); if (cerrado !== antes) { textoLimite(); pintar(); } };
-$('enviar').addEventListener('click', e => { revisarCierre(); if (cerrado || !validar()) e.preventDefault(); });
+$('enviar').addEventListener('click', e => {
+  revisarCierre();
+  if (cerrado) { e.preventDefault(); medir('intento_con_pedidos_cerrados'); return; }
+  if (!validar()) { e.preventDefault(); medir('pedido_incompleto', { faltan: revisar().filter(x => x[2]).map(x => x[3]).join(', ') }); return; }
+  const c = calcular();
+  medir('generate_lead', { currency: 'CRC', value: c.total, modo: modo(), pizzas: c.pizzas, empacadas: c.emps, envio: c.envioTxt || 'Recoge', items: c.items.map(i => itemGA(i, { quantity: i.n })) });
+});
+document.querySelectorAll('input[name=modo]').forEach(r => r.addEventListener('change', () => medir('elegir_entrega', { modo: r.value })));
+document.querySelectorAll('a[href*="waze.com"], a[href*="google.com/maps"]').forEach(l => l.addEventListener('click', () => medir('ver_ubicacion', { app: l.href.includes('waze') ? 'Waze' : 'Google Maps' })));
+document.querySelectorAll('a.wa, footer a[href*="wa.me"]').forEach(l => l.addEventListener('click', () => medir('contacto_whatsapp')));
 setInterval(revisarCierre, 20000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) revisarCierre(); });
 $('form').addEventListener('submit', e => e.preventDefault());
