@@ -399,7 +399,7 @@ const medir = (ev, p) => { try { if (window.gtag) gtag('event', ev, p || {}); } 
 const itemGA = (p, extra) => ({ item_id: p.id, item_name: p.nombre, item_category: p.pizza ? 'Pizza' : p.merch ? 'Merch' : 'Para acompañar', price: p.precio, quantity: 1, ...(extra || {}) });
 if (cerrado) medir('visita_con_pedidos_cerrados');
 $('oFrescaT').textContent = FECHA.fresca.largo + ', ' + FECHA.fresca.hora + ' · Recogés en Zapote o mandás un Uber.';
-$('oEmpT').textContent = FECHA.empacada.largo + ', ' + FECHA.empacada.hora + ' · Te las llevamos para calentar en casa. Envío gratis por compras superiores a ' + col(ENVIO_GRATIS_DESDE) + '.';
+$('oEmpT').textContent = FECHA.empacada.largo + ', ' + FECHA.empacada.hora + ' · Te las llevamos para calentar en casa. Envío gratis desde ' + col(ENVIO_GRATIS_DESDE) + '.';
 $('oMixT').textContent = FECHA.fresca.largo + ', ' + FECHA.fresca.hora + ' · Unas para comer ya y otras selladas para después. Recogés todo junto.';
 $('pUnit').textContent = col(PRECIO_PIZZA);
 $('zona').insertAdjacentHTML('beforeend', ZONAS.map(([z, c], i) => `<option value="${i}">${z}${c ? ' · ' + col(c) : ' · te confirmamos'}</option>`).join(''));
