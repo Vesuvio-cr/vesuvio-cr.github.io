@@ -92,6 +92,7 @@ section.band{padding-top:clamp(64px,9vw,112px)}
 .card.estrella{border-color:var(--azul)}
 .card .foto{position:relative;background:#EEEDF0}
 .card .foto img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.card.merch .foto{background:#0B4FA8}.galeria{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.galeria::-webkit-scrollbar{display:none}.galeria img{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:center}.lados{display:flex;gap:8px;justify-content:center;padding:10px 0 0}.lados button{min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--azul);background:none;color:var(--azul);font:700 12px var(--serif);letter-spacing:.08em;cursor:pointer}.lados button[aria-pressed=true]{background:var(--azul);color:var(--crema)}.agotada{font:800 13px var(--serif);letter-spacing:.12em;text-transform:uppercase;color:var(--error)}
 .card .sello{position:absolute;left:14px;top:14px;z-index:1;background:var(--oro);color:var(--azul);border-radius:999px;padding:6px 12px}
 .card .cuerpo{padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card h3{font-weight:700;font-size:21px;line-height:1.15}
@@ -159,13 +160,13 @@ footer .btn.claro:hover{background:var(--azul2)}
 .wa{position:fixed;right:16px;bottom:16px;z-index:19;width:56px;height:56px;border-radius:999px;background:var(--azul);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,54,127,.3);transition:translate .35s cubic-bezier(.16,1,.3,1)}
 body.con-carrito .wa{translate:0 -76px}
 body.con-carrito{padding-bottom:84px}
-@media(max-width:560px){.grid{gap:14px}.card:not(.estrella) .sello{left:6px;top:6px;font-size:10px;letter-spacing:.06em;padding:4px 8px}.card:not(.estrella){display:grid;grid-template-columns:118px minmax(0,1fr);align-items:stretch}.card:not(.estrella) .foto{width:118px;min-height:150px}.card:not(.estrella) .foto img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover}.card:not(.estrella) .cuerpo{padding:12px 12px 12px 14px;gap:4px}.card:not(.estrella) h3{font-size:18px}.card:not(.estrella) .desc{font-size:14.5px}.card:not(.estrella) .fila{margin-top:4px}.top nav a:not(:last-child){display:none}.finde>div{padding:14px}.pasos .t{font-size:12.5px}}
+@media(max-width:560px){.grid{gap:14px}.card:not(.estrella):not(.merch) .sello{left:6px;top:6px;font-size:10px;letter-spacing:.06em;padding:4px 8px}.card:not(.estrella):not(.merch){display:grid;grid-template-columns:118px minmax(0,1fr);align-items:stretch}.card:not(.estrella):not(.merch) .foto{width:118px;min-height:150px}.card:not(.estrella):not(.merch) .foto img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover}.card:not(.estrella):not(.merch) .cuerpo{padding:12px 12px 12px 14px;gap:4px}.card:not(.estrella):not(.merch) h3{font-size:18px}.card:not(.estrella):not(.merch) .desc{font-size:14.5px}.card:not(.estrella):not(.merch) .fila{margin-top:4px}.top nav a:not(:last-child){display:none}.finde>div{padding:14px}.pasos .t{font-size:12.5px}}
 </style>
 </head>
 <body>
 <header class="wrap top">
   <span class="etq" style="font-size:12px">Zapote · San José</span>
-  <nav aria-label="Secciones"><a href="#menu">Menú</a><a href="#pedido">Tu pedido</a><a href="#preguntas">Preguntas</a><a href="https://www.instagram.com/vesuvio.cr/" style="gap:6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>vesuvio.cr</a></nav>
+  <nav aria-label="Secciones"><a href="#menu">Menú</a><a href="#pedido">Tu pedido</a><a href="#merch">Merch</a><a href="#preguntas">Preguntas</a><a href="https://www.instagram.com/vesuvio.cr/" style="gap:6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>vesuvio.cr</a></nav>
 </header>
 
 <main id="inicio">
@@ -203,11 +204,28 @@ body.con-carrito{padding-bottom:84px}
   <div class="grid" id="gExtras"></div>
 </section>
 
+<section class="wrap band" id="merch" aria-labelledby="tMerch">
+  <div class="titulo"><h2 id="tMerch">Merch Vesuvio</h2><p>Se puede pedir en cualquier momento, con tus pizzas o sola.</p></div>
+  <div class="grid" id="gMerch"></div>
+</section>
+
 <section class="wrap band" id="pedido" aria-labelledby="tPedido">
   <div class="titulo"><h2 id="tPedido">Tu pedido</h2><p>Te llega todo armado a WhatsApp. Pagás por SINPE Móvil cuando te confirmemos.</p></div>
   <form class="pedido" id="form" novalidate>
     <div class="caja">
-      <fieldset>
+      <div id="bMerch" hidden>
+        <fieldset>
+          <legend>¿Cómo querés tu tote?</legend>
+          <div class="opciones">
+            <label class="opcion"><input type="radio" name="entM" value="Paso a recogerla"><span><strong>Paso yo</strong><span>Condominios Torre Blanca, Zapote</span></span></label>
+            <label class="opcion"><input type="radio" name="entM" value="Mando un Uber"><span><strong>Mando un Uber</strong><span>Vos pedís y pagás el viaje</span></span></label>
+            <label class="opcion"><input type="radio" name="entM" value="Entrega a domicilio"><span><strong>Que me la lleven</strong><span>Con el mismo costo de envío por zona</span></span></label>
+          </div>
+          <p class="err" id="eEntM" hidden>Escogé cómo querés recibir tu tote.</p>
+        </fieldset>
+        <p class="ubic">Como no depende de una fecha de pizzas, <strong>coordinamos el día y la hora por WhatsApp</strong>.</p>
+      </div>
+      <fieldset id="fsModo">
         <legend>¿Cómo las querés?</legend>
         <div class="opciones">
           <label class="opcion"><input type="radio" name="modo" value="fresca" required><span><strong id="oFresca">Frescas</strong><span id="oFrescaT"></span></span></label>
@@ -252,7 +270,7 @@ body.con-carrito{padding-bottom:84px}
     <div class="caja" aria-live="polite">
       <p class="lbl">Resumen</p>
       <div id="resumen"></div>
-      <p class="err" id="eVacio" hidden>Agregá al menos una pizza o un frasco.</p>
+      <p class="err" id="eVacio" hidden>Agregá al menos un producto.</p>
       <p class="err" id="eMix" hidden>Marcá cuántas pizzas querés empacadas (y que quede al menos una fresca).</p>
       <p class="ayuda" id="falta" style="text-align:center;font-weight:700" aria-live="polite"></p>
       <a class="btn enviar" id="enviar" href="https://wa.me/50685703467" target="_blank" rel="noopener">
@@ -271,6 +289,7 @@ body.con-carrito{padding-bottom:84px}
   <details><summary>¿Cómo pago?</summary><p>Por SINPE Móvil al 8570 3467, cuando te confirmemos el pedido por WhatsApp.</p></details>
   <details><summary>¿Qué diferencia hay entre frescas y empacadas?</summary><p>Las frescas salen del horno y las recogés (o mandás un Uber) de 6:00 pm a 9:00 pm. Las empacadas son las mismas pizzas, cocinadas y selladas al vacío, para que las calentés en casa; te las llevamos el <span class="diaEmp">día de entrega</span> de 12:00 pm a 4:00 pm.</p></details>
   <details><summary>¿Puedo pedir frescas y empacadas juntas?</summary><p>Sí. Escogé “Frescas y empacadas” en tu pedido, marcá cuáles querés empacadas y recogés todo junto el día de las frescas.</p></details>
+  <details><summary>¿Puedo comprar la tote sin pizzas?</summary><p>Sí, en cualquier momento, aunque no haya fecha de pizzas abierta. La recogés, mandás un Uber o te la llevamos con el mismo costo de envío por zona, y coordinamos el día y la hora por WhatsApp.</p></details>
   <details><summary>¿Cómo caliento las empacadas?</summary><p>Precalentá el horno a 200 °C (400 °F) y horneá de 12 a 17 minutos, o hasta el punto que te guste.</p></details>
   <details><summary>¿A dónde llegan y cuánto cuesta el envío?</summary><p>El <span class="diaEmp">día de entrega</span> llevamos las empacadas a zonas a unos 7 km de Zapote: Los Yoses, San Pedro, Curridabat y San Francisco (₡1&#8239;500); La Sabana, Rohrmoser y Tres Ríos (₡2&#8239;500). Con compras de ₡22&#8239;500 o más, el envío es gratis. ¿Otra zona cercana? Escribinos y te confirmamos.</p></details>
 </section>
@@ -339,7 +358,11 @@ const ZONAS = [
   ['Los Yoses', 1500], ['San Pedro', 1500], ['Curridabat', 1500], ['San Francisco de Dos Ríos', 1500],
   ['La Sabana', 2500], ['Rohrmoser', 2500], ['Tres Ríos', 2500], ['Otra zona cercana', null]
 ];
-const TODO = [...PIZZAS, ...EXTRAS];
+/* Merch. Estado: 'disponible', 'pocas' (muestra "Quedan pocas") o 'agotada' */
+const MERCH = [
+  { id: 'tote', nombre: 'Tote bag Vesuvio', desc: 'Bolsa de tela con arte de los dos lados: «Vesuvio · Pizza napolitana» y «El plan de hoy».', fotos: ['tote-lado-vesuvio', 'tote-lado-plan-de-hoy'], lados: ['Vesuvio', 'El plan de hoy'], precio: 9000, estado: 'pocas' }
+].map(p => ({ ...p, merch: true, sello: p.estado === 'pocas' ? 'Quedan pocas' : p.estado === 'agotada' ? 'Agotada' : '' }));
+const TODO = [...PIZZAS, ...EXTRAS, ...MERCH];
 const $ = id => document.getElementById(id);
 const col = n => '₡' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 
@@ -373,7 +396,7 @@ const textoLimite = () => { $('fLimite').textContent = cerrado ? 'Pedidos cerrad
 $('finde').classList.toggle('cerrado', cerrado); };
 textoLimite();
 const medir = (ev, p) => { try { if (window.gtag) gtag('event', ev, p || {}); } catch (e) {} };
-const itemGA = (p, extra) => ({ item_id: p.id, item_name: p.nombre, item_category: p.pizza ? 'Pizza' : 'Para acompañar', price: p.precio, quantity: 1, ...(extra || {}) });
+const itemGA = (p, extra) => ({ item_id: p.id, item_name: p.nombre, item_category: p.pizza ? 'Pizza' : p.merch ? 'Merch' : 'Para acompañar', price: p.precio, quantity: 1, ...(extra || {}) });
 if (cerrado) medir('visita_con_pedidos_cerrados');
 $('oFrescaT').textContent = FECHA.fresca.largo + ', ' + FECHA.fresca.hora + ' · Recogés en Zapote o mandás un Uber.';
 $('oEmpT').textContent = FECHA.empacada.largo + ', ' + FECHA.empacada.hora + ' · Te las llevamos para calentar en casa. Envío gratis desde ' + col(ENVIO_GRATIS_DESDE) + '.';
@@ -382,20 +405,29 @@ $('pUnit').textContent = col(PRECIO_PIZZA);
 $('zona').insertAdjacentHTML('beforeend', ZONAS.map(([z, c], i) => `<option value="${i}">${z}${c ? ' · ' + col(c) : ' · te confirmamos'}</option>`).join(''));
 
 const LLAMA = '<span class="llama" title="Picante"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12.6 1.8c.7 3.3-.6 5.3-2.3 7.2C8.6 10.9 6.6 13 6.6 16a5.6 5.6 0 0 0 11.2 0c0-2.9-1.4-4.9-2.9-6.6-.2 1.6-1 2.8-2.2 3.4.6-3.9-.1-8-0.1-11z"/><path fill="#F9F3E8" d="M12.2 21.2a2.6 2.6 0 0 1-2.6-2.6c0-1.6 1.1-2.6 2-3.7.2 1 .8 1.6 1.5 1.9-.1-1.2.3-2.3.9-3 .8 1.2 1.8 2.6 1.8 4.4a2.6 2.6 0 0 1-2.6 3z"/></svg><span class="sr">Picante</span></span>';
-const tarjeta = p => `<article class="card${p.estrella ? ' estrella' : ''}">
-  <div class="foto"><img src="img/${p.foto || p.img}.webp" alt="${p.pizza ? 'Pizza ' : ''}${p.nombre}" width="600" height="600" loading="lazy">${p.sello ? `<span class="sello etq">${p.sello}</span>` : ''}</div>
+const tarjeta = p => `<article class="card${p.estrella ? ' estrella' : ''}${p.merch ? ' merch' : ''}">
+  <div class="foto">${p.merch
+    ? `<div class="galeria" id="gal-${p.id}">${p.fotos.map((f, k) => `<img src="img/${f}.webp" alt="${p.nombre}, lado ${p.lados[k]}" width="640" height="800" loading="lazy">`).join('')}</div>`
+    : `<img src="img/${p.foto || p.img}.webp" alt="${p.pizza ? 'Pizza ' : ''}${p.nombre}" width="600" height="600" loading="lazy">`}${p.sello ? `<span class="sello etq">${p.sello}</span>` : ''}</div>
+  ${p.merch ? `<div class="lados" role="group" aria-label="Ver los lados">${p.lados.map((l, k) => `<button type="button" data-lado="${p.id}:${k}" aria-pressed="${k === 0}">${l}</button>`).join('')}</div>` : ''}
   <div class="cuerpo"><h3>${p.nombre}${p.picante ? LLAMA : ''}</h3><p class="desc">${p.desc}</p>
   <div class="fila"><span><span class="precio">${col(p.precio)}</span>${p.pizza ? '<span class="medida">30\u202fcm</span>' : ''}</span><span data-ctl="${p.id}"></span></div></div></article>`;
 $('gPizzas').innerHTML = PIZZAS.map(tarjeta).join('');
 $('gExtras').innerHTML = EXTRAS.map(tarjeta).join('');
+$('gMerch').innerHTML = MERCH.map(tarjeta).join('');
+MERCH.forEach(p => { const g = $('gal-' + p.id); if (!g) return; g.addEventListener('scroll', () => { const k = Math.round(g.scrollLeft / g.clientWidth); document.querySelectorAll(`[data-lado^="${p.id}:"]`).forEach((b, i) => b.setAttribute('aria-pressed', i === k)); }, { passive: true }); });
 
 const control = p => {
   const n = cant[p.id] || 0;
+  if (p.estado === 'agotada') return '<span class="agotada">Agotada</span>';
   return n ? `<span class="paso"><button type="button" data-q="${p.id}" aria-label="Quitar una ${p.nombre}">−</button><output aria-label="${p.nombre}: ${n}">${n}</output><button type="button" data-a="${p.id}" aria-label="Agregar otra ${p.nombre}">+</button></span>`
            : `<button type="button" class="btn claro agregar" data-a="${p.id}" aria-label="Agregar ${p.nombre}">Agregar</button>`;
 };
 
-const modo = () => (document.querySelector('input[name=modo]:checked') || {}).value || '';
+const entM = () => (document.querySelector('input[name=entM]:checked') || {}).value || '';
+const soloMerch = () => { const ids = Object.keys(cant).filter(k => cant[k] > 0); return ids.length > 0 && ids.every(k => (TODO.find(p => p.id === k) || {}).merch); };
+const modoPizza = () => (document.querySelector('input[name=modo]:checked') || {}).value || '';
+const modo = () => soloMerch() ? (entM() === 'Entrega a domicilio' ? 'empacada' : entM() ? 'merch' : '') : modoPizza();
 const retiro = () => (document.querySelector('input[name=retiro]:checked') || {}).value || '';
 const wazeOk = () => { const v = $('waze').value.trim(); return !v || /^https?:\/\/\S*waze\.com\S*$/i.test(v); };
 const calcular = () => {
@@ -418,7 +450,9 @@ const pintar = () => {
   document.querySelectorAll('[data-ctl]').forEach(el => { el.innerHTML = control(TODO.find(p => p.id === el.dataset.ctl)); });
   const c = calcular(), emp = modo() === 'empacada';
   const mix = modo() === 'mixto';
-  $('bFresca').hidden = !(modo() === 'fresca' || mix); $('bEmp').hidden = !emp;
+  const sm = soloMerch();
+  $('bMerch').hidden = !sm; $('fsModo').hidden = sm;
+  $('bFresca').hidden = sm || !(modo() === 'fresca' || mix); $('bEmp').hidden = !emp;
   let h = '';
   if (!c.items.length) h = `<p class="vacio">Todavía no escogiste nada. <a href="#menu">Ver el menú</a></p>`;
   else {
@@ -445,7 +479,7 @@ const pintar = () => {
   $('cTxt').innerHTML = `<b>${n} ${n === 1 ? 'producto' : 'productos'}</b> · <span class="precio">${col(c.total)}</span>`;
   $('enviar').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(mensaje(c));
   estadoBoton();
-  if (cerrado) { $('enviar').lastChild.textContent = ' Pedidos cerrados por ahora'; }
+  $('enviar').lastChild.textContent = (cerrado && !soloMerch()) ? ' Pedidos cerrados por ahora' : ' Pedir por WhatsApp';
 };
 
 const mensaje = c => {
@@ -455,12 +489,18 @@ const mensaje = c => {
     const fr = c.items.filter(i => i.pizza && i.n - i.e > 0), em = c.items.filter(i => i.e > 0), ex = c.items.filter(i => !i.pizza);
     if (fr.length) { L.push('*Frescas:*'); fr.forEach(i => L.push(`${i.n - i.e} × ${i.nombre} — ${col((i.n - i.e) * i.precio)}`)); }
     if (em.length) { L.push('*Empacadas al vacío:*'); em.forEach(i => L.push(`${i.e} × ${i.nombre} — ${col(i.e * i.precio)}`)); }
-    if (ex.length) { L.push('*Para acompañar:*'); ex.forEach(i => L.push(`${i.n} × ${i.nombre} — ${col(i.sub)}`)); }
+    const ac = ex.filter(i => !i.merch), me = ex.filter(i => i.merch);
+    if (ac.length) { L.push('*Para acompañar:*'); ac.forEach(i => L.push(`${i.n} × ${i.nombre} — ${col(i.sub)}`)); }
+    if (me.length) { L.push('*Merch:*'); me.forEach(i => L.push(`${i.n} × ${i.nombre} — ${col(i.sub)}`)); }
   } else c.items.forEach(i => L.push(`${i.n} × ${i.nombre} — ${col(i.sub)}`));
   L.push('');
-  if (emp) {
+  const sm = soloMerch();
+  if (sm && !emp) {
+    L.push(`*${entM()}*. Coordinamos día y hora por WhatsApp.`);
+    L.push('', '*Dirección para recoger:*', 'Condominios Torre Blanca, Zapote', '', '*Waze:*', UBIC.waze, '', '*Google Maps:*', UBIC.maps, '');
+  } else if (emp) {
     const z = ZONAS[$('zona').value];
-    L.push(`*Empacadas al vacío*, entrega el ${FECHA.empacada.largo.toLowerCase()} (${FECHA.empacada.hora})`);
+    L.push(sm ? '*Entrega a domicilio*. Coordinamos día y hora por WhatsApp.' : `*Empacadas al vacío*, entrega el ${FECHA.empacada.largo.toLowerCase()} (${FECHA.empacada.hora})`);
     L.push(`Zona: ${z ? z[0] : '-'}`, `Dirección: ${$('dir').value.trim() || '-'}`);
     if ($('waze').value.trim()) L.push(`Waze: ${$('waze').value.trim()}`);
     L.push(`Envío: ${c.envioTxt}`);
@@ -478,10 +518,11 @@ const mensaje = c => {
 
 const marcar = (campo, err, mal) => { $(err).hidden = !mal; if (campo) $(campo).setAttribute('aria-invalid', mal ? 'true' : 'false'); return mal; };
 const revisar = () => {
-  const c = calcular(), m = modo(), emp = m === 'empacada', fr = m === 'fresca' || m === 'mixto';
+  const c = calcular(), m = modo(), emp = m === 'empacada', fr = m === 'fresca' || m === 'mixto', sm = soloMerch();
   return [
-    ['eVacio', null, !c.items.length, 'tus pizzas'],
-    ['eModo', null, !m, 'cómo las querés'],
+    ['eVacio', null, !c.items.length, 'tus productos'],
+    ['eEntM', null, sm && !entM(), 'cómo querés tu tote'],
+    ['eModo', null, !sm && !m, 'cómo las querés'],
     ['eMix', null, m === 'mixto' && c.pizzas > 0 && (c.emps === 0 || c.emps === c.pizzas), 'cuáles van empacadas'],
     ['eRetiro', null, fr && !retiro(), 'quién las recoge'],
     ['eHora', 'hora', fr && !$('hora').value, 'la hora'],
@@ -505,13 +546,16 @@ const validar = (enfocar = true) => {
 };
 const estadoBoton = () => {
   const faltan = revisar().filter(x => x[2]).map(x => x[3]);
-  const listo = !faltan.length && !cerrado;
+  const bloqueado = cerrado && !soloMerch();
+  const listo = !faltan.length && !bloqueado;
   $('enviar').classList.toggle('inactivo', !listo);
   $('enviar').setAttribute('aria-disabled', listo ? 'false' : 'true');
-  $('falta').textContent = cerrado ? '' : faltan.length ? 'Para enviar te falta: ' + faltan.join(', ') + '.' : 'Todo listo. Revisá el resumen y enviá.';
+  $('falta').textContent = bloqueado ? 'Los pedidos de pizza están cerrados. La tote la podés pedir sola en cualquier momento.' : faltan.length ? 'Para enviar te falta: ' + faltan.join(', ') + '.' : 'Todo listo. Revisá el resumen y enviá.';
 };
 
 document.addEventListener('click', e => {
+  const ld = e.target.closest('[data-lado]');
+  if (ld) { const [id, k] = ld.dataset.lado.split(':'); const g = $('gal-' + id); g.scrollTo({ left: g.clientWidth * +k, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; }
   const a = e.target.closest('[data-a]'), q = e.target.closest('[data-q]');
   const ea = e.target.closest('[data-ea]'), eq = e.target.closest('[data-eq]'), fa = e.target.closest('[data-fa]'), fq = e.target.closest('[data-fq]');
   const b = ea || eq || fa || fq;
@@ -547,7 +591,7 @@ document.addEventListener('click', e => {
 const revisarCierre = () => { const antes = cerrado; cerrado = estaCerrado(); if (cerrado !== antes) { textoLimite(); pintar(); } };
 $('enviar').addEventListener('click', e => {
   revisarCierre();
-  if (cerrado) { e.preventDefault(); medir('intento_con_pedidos_cerrados'); return; }
+  if (cerrado && !soloMerch()) { e.preventDefault(); medir('intento_con_pedidos_cerrados'); return; }
   if (!validar()) { e.preventDefault(); medir('pedido_incompleto', { faltan: revisar().filter(x => x[2]).map(x => x[3]).join(', ') }); return; }
   const c = calcular();
   medir('generate_lead', { currency: 'CRC', value: c.total, modo: modo(), pizzas: c.pizzas, empacadas: c.emps, envio: c.envioTxt || 'Recoge', items: c.items.map(i => itemGA(i, { quantity: i.n })) });
