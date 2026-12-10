@@ -101,6 +101,9 @@ section.band{padding-top:clamp(64px,9vw,112px)}
 .paso{display:flex;align-items:center;border:1.5px solid var(--azul);border-radius:999px}
 .paso button{width:44px;height:44px;border:0;background:none;color:var(--azul);font:700 22px/1 var(--sans);cursor:pointer;border-radius:999px}
 .paso button:hover{background:var(--velo)}
+.paso button:disabled{opacity:.3;cursor:not-allowed;background:none}
+.cerradoTag{font:800 12px var(--serif);letter-spacing:.12em;text-transform:uppercase;color:var(--azul2);border:1.5px dashed var(--azul2);border-radius:999px;padding:10px 14px;white-space:nowrap}
+.aviso{background:var(--velo);border-radius:14px;padding:12px 16px;margin:0 0 20px;font-weight:700}
 .paso output{min-width:2ch;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
 .agregar{min-height:44px;padding:0 18px;font-size:13px}
 /* pedido */
@@ -196,6 +199,7 @@ body.con-carrito{padding-bottom:84px}
 
 <section class="wrap band" id="menu" aria-labelledby="tMenu">
   <div class="titulo"><h2 id="tMenu">El menú</h2><p>Todas las pizzas miden <strong>30&#8239;cm de diámetro</strong> y cuestan <span class="precio" id="pUnit"></span>. Escogé las tuyas y armamos el pedido abajo.</p></div>
+  <p class="aviso" id="avisoCerrado" hidden>Los pedidos de pizza están cerrados por ahora. La próxima fecha sale en nuestras historias. La tote la podés pedir en cualquier momento.</p>
   <div class="grid" id="gPizzas"></div>
 </section>
 
@@ -393,7 +397,7 @@ if (fechasOk) { $('paso2').textContent = `${corto(dC)}, ${hora12(horaC)}`; $('fa
 $('fFresca').textContent = FECHA.fresca.corto + '\n' + FECHA.fresca.hora;
 $('fEmpacada').textContent = FECHA.empacada.corto + '\n' + FECHA.empacada.hora;
 const textoLimite = () => { $('fLimite').textContent = cerrado ? 'Pedidos cerrados por ahora. La próxima fecha sale en nuestras historias.' : 'Tenés tiempo hasta el ' + FECHA.limiteTexto;
-$('finde').classList.toggle('cerrado', cerrado); };
+$('finde').classList.toggle('cerrado', cerrado); $('avisoCerrado').hidden = !cerrado; };
 textoLimite();
 const medir = (ev, p) => { try { if (window.gtag) gtag('event', ev, p || {}); } catch (e) {} };
 const itemGA = (p, extra) => ({ item_id: p.id, item_name: p.nombre, item_category: p.pizza ? 'Pizza' : p.merch ? 'Merch' : 'Para acompañar', price: p.precio, quantity: 1, ...(extra || {}) });
@@ -419,8 +423,10 @@ MERCH.forEach(p => { const g = $('gal-' + p.id); if (!g) return; g.addEventListe
 
 const control = p => {
   const n = cant[p.id] || 0;
+  const bloq = cerrado && !p.merch;
+  if (bloq && !n) return '<span class="cerradoTag">Cerrado</span>';
   if (p.estado === 'agotada') return '<span class="agotada">Agotada</span>';
-  return n ? `<span class="paso"><button type="button" data-q="${p.id}" aria-label="Quitar una ${p.nombre}">−</button><output aria-label="${p.nombre}: ${n}">${n}</output><button type="button" data-a="${p.id}" aria-label="Agregar otra ${p.nombre}">+</button></span>`
+  return n ? `<span class="paso"><button type="button" data-q="${p.id}" aria-label="Quitar una ${p.nombre}">−</button><output aria-label="${p.nombre}: ${n}">${n}</output><button type="button" data-a="${p.id}" aria-label="Agregar otra ${p.nombre}"${bloq ? ' disabled' : ''}>+</button></span>`
            : `<button type="button" class="btn claro agregar" data-a="${p.id}" aria-label="Agregar ${p.nombre}">Agregar</button>`;
 };
 
@@ -456,14 +462,14 @@ const pintar = () => {
   let h = '';
   if (!c.items.length) h = `<p class="vacio">Todavía no escogiste nada. <a href="#menu">Ver el menú</a></p>`;
   else {
-    const paso = (q, a, n, nom) => `<span class="paso"><button type="button" ${q} aria-label="Quitar una ${nom}">−</button><output>${n}</output><button type="button" ${a} aria-label="Agregar una ${nom}">+</button></span>`;
+    const paso = (q, a, n, nom, dis) => `<span class="paso"><button type="button" ${q} aria-label="Quitar una ${nom}">−</button><output>${n}</output><button type="button" ${a}${dis ? ' disabled' : ''} aria-label="Agregar una ${nom}">+</button></span>`;
     h = '<ul class="lista">' + c.items.map(i => (mix && i.pizza)
       ? `<li><div class="lin"><strong>${i.nombre}</strong></div>
-         <div class="ctl"><span class="split"><span class="et">Frescas</span>${paso(`data-fq="${i.id}"`, `data-fa="${i.id}"`, i.n - i.e, i.nombre + ' fresca')}</span><span class="precio">${col((i.n - i.e) * i.precio)}</span></div>
-         <div class="ctl"><span class="split"><span class="et">Empacadas</span>${paso(`data-eq="${i.id}"`, `data-ea="${i.id}"`, i.e, i.nombre + ' empacada')}</span><span class="precio">${col(i.e * i.precio)}</span></div>
+         <div class="ctl"><span class="split"><span class="et">Frescas</span>${paso(`data-fq="${i.id}"`, `data-fa="${i.id}"`, i.n - i.e, i.nombre + ' fresca', cerrado)}</span><span class="precio">${col((i.n - i.e) * i.precio)}</span></div>
+         <div class="ctl"><span class="split"><span class="et">Empacadas</span>${paso(`data-eq="${i.id}"`, `data-ea="${i.id}"`, i.e, i.nombre + ' empacada', cerrado)}</span><span class="precio">${col(i.e * i.precio)}</span></div>
          <div class="lin sub"><span>Total ${i.nombre}: ${i.n}</span><span class="precio">${col(i.sub)}</span></div></li>`
       : `<li><div class="lin"><span>${i.n} × ${i.nombre}</span><span class="precio">${col(i.sub)}</span></div>
-         <div class="ctl">${paso(`data-q="${i.id}"`, `data-a="${i.id}"`, i.n, i.nombre)}</div></li>`).join('') + '</ul>';
+         <div class="ctl">${paso(`data-q="${i.id}"`, `data-a="${i.id}"`, i.n, i.nombre, cerrado && !i.merch)}</div></li>`).join('') + '</ul>';
     if (mix) h += `<p class="meta">Frescas: ${c.pizzas - c.emps} · Empacadas: ${c.emps}</p>`;
     if (emp) {
       h += `<div class="tot"><span>Envío</span><span class="precio">${c.envioTxt}</span></div>`;
@@ -559,6 +565,7 @@ document.addEventListener('click', e => {
   const a = e.target.closest('[data-a]'), q = e.target.closest('[data-q]');
   const ea = e.target.closest('[data-ea]'), eq = e.target.closest('[data-eq]'), fa = e.target.closest('[data-fa]'), fq = e.target.closest('[data-fq]');
   const b = ea || eq || fa || fq;
+  if (b && cerrado && (b.dataset.ea || b.dataset.fa)) return;
   if (b) {
     const k = ea ? 'ea' : eq ? 'eq' : fa ? 'fa' : 'fq', id = b.dataset[k];
     const n = cant[id] || 0, em = Math.min(empq[id] || 0, n), fr = n - em;
@@ -576,6 +583,7 @@ document.addEventListener('click', e => {
     otro.focus();
     return;
   }
+  if (a && cerrado && !(TODO.find(x => x.id === a.dataset.a) || {}).merch) return;
   if (a || q) {
     const id = (a || q).dataset[a ? 'a' : 'q'], enResumen = !!(a || q).closest('#resumen');
     const prodGA = TODO.find(x => x.id === id);
