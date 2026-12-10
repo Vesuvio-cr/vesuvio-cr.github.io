@@ -360,7 +360,7 @@ const ZONAS = [
 ];
 /* Merch. Estado: 'disponible', 'pocas' (muestra "Quedan pocas") o 'agotada' */
 const MERCH = [
-  { id: 'tote', nombre: 'Tote bag Vesuvio', desc: 'Bolsa de tela con arte de los dos lados: «Vesuvio · Pizza napolitana» y «El plan de hoy».', fotos: ['tote-lado-vesuvio', 'tote-lado-plan-de-hoy'], lados: ['Vesuvio', 'El plan de hoy'], precio: 9000, estado: 'pocas' }
+  { id: 'tote', nombre: 'Tote bag Vesuvio', desc: 'Bolsa de tela con arte de los dos lados: «El plan de hoy» y «Vesuvio · Pizza napolitana».', fotos: ['tote-lado-plan-de-hoy', 'tote-lado-vesuvio'], lados: ['El plan de hoy', 'Vesuvio'], precio: 9000, estado: 'pocas' }
 ].map(p => ({ ...p, merch: true, sello: p.estado === 'pocas' ? 'Quedan pocas' : p.estado === 'agotada' ? 'Agotada' : '' }));
 const TODO = [...PIZZAS, ...EXTRAS, ...MERCH];
 const $ = id => document.getElementById(id);
