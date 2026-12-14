@@ -110,9 +110,10 @@ section.band{padding-top:clamp(64px,9vw,112px)}
 .ev-pasos{list-style:none;margin:16px 0 0;padding:0;counter-reset:ev}
 .ev-pasos li{counter-increment:ev;display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--velo)}
 .ev-pasos li::before{content:counter(ev);flex:none;width:30px;height:30px;border-radius:50%;background:var(--azul);color:var(--papel);font:800 14px/30px var(--serif);text-align:center}
-.ev-datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.ev-datos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;padding:0;list-style:none}
 .ev-datos li{background:var(--velo);border-radius:14px;padding:12px 14px}
 .ev-datos strong{display:block;font:900 20px var(--serif)}
+.ev-datos .ev-sab{grid-column:1/-1}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 /* pedido */
 .pedido{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;align-items:start}
@@ -300,6 +301,7 @@ body.con-carrito{padding-bottom:84px}
       <ul class="ev-datos">
         <li><strong>15 pizzas</strong>mínimo por evento</li>
         <li><strong>2 semanas</strong>de anticipación, idealmente</li>
+        <li class="ev-sab"><strong>4 sabores</strong>a escoger de nuestro menú. ¿Querés alguno diferente? Lo conversamos; en ese caso, el precio puede variar.</li>
       </ul>
       <ol class="ev-pasos">
         <li><span><strong>Contanos de tu evento.</strong> Fecha, lugar y cuántas personas van a ir.</span></li>
@@ -330,7 +332,7 @@ body.con-carrito{padding-bottom:84px}
         <input type="text" id="evNombre" autocomplete="name" placeholder="María Rodríguez">
         <p class="err" id="eEvNombre" hidden>Escribí tu nombre.</p></div>
       <div class="campo"><label class="lbl" for="evNota">Algo más (opcional)</label>
-        <textarea id="evNota" placeholder="Sabores favoritos, si es al aire libre, si hay niños…"></textarea></div>
+        <textarea id="evNota" placeholder="Los 4 sabores que querés, si es al aire libre, si hay niños…"></textarea></div>
       <a class="btn enviar" id="evEnviar" href="https://wa.me/50685703467" target="_blank" rel="noopener">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8A9 9 0 1 1 7.8 20.3L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>
         Cotizar por WhatsApp</a>
@@ -350,7 +352,7 @@ body.con-carrito{padding-bottom:84px}
   <details><summary>¿Puedo comprar la tote sin pizzas?</summary><p>Sí, en cualquier momento, aunque no haya fecha de pizzas abierta. La recogés, mandás un Uber o te la llevamos con el mismo costo de envío por zona, y coordinamos el día y la hora por WhatsApp.</p></details>
   <details><summary>¿Cómo caliento las empacadas?</summary><p>Precalentá el horno a 200 °C (400 °F) y horneá de 12 a 17 minutos, o hasta el punto que te guste.</p></details>
   <details><summary>¿A dónde llegan y cuánto cuesta el envío?</summary><p>El <span class="diaEmp">día de entrega</span> llevamos las empacadas a zonas a unos 7 km de Zapote: Los Yoses, San Pedro, Curridabat y San Francisco (₡1&#8239;500); La Sabana, Rohrmoser y Tres Ríos (₡2&#8239;500). Con compras de ₡22&#8239;500 o más, el envío es gratis. ¿Otra zona cercana? Escribinos y te confirmamos.</p></details>
-  <details><summary>¿Hacen eventos?</summary><p>Sí. Llevamos el horno y hacemos las pizzas en tu evento, con un mínimo de 15 pizzas. Idealmente escribinos con dos semanas de anticipación. <a href="#eventos">Pedí tu cotización</a>.</p></details>
+  <details><summary>¿Hacen eventos?</summary><p>Sí. Llevamos el horno y hacemos las pizzas en tu evento, con un mínimo de 15 pizzas y 4 sabores a escoger de nuestro menú. Si querés algún sabor diferente, el precio puede variar. Idealmente escribinos con dos semanas de anticipación. <a href="#eventos">Pedí tu cotización</a>.</p></details>
 </section>
 </main>
 
