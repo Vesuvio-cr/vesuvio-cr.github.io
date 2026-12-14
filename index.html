@@ -106,6 +106,14 @@ section.band{padding-top:clamp(64px,9vw,112px)}
 .aviso{background:var(--velo);border-radius:14px;padding:12px 16px;margin:0 0 20px;font-weight:700}
 .paso output{min-width:2ch;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
 .agregar{min-height:44px;padding:0 18px;font-size:13px}
+/* eventos */
+.ev-pasos{list-style:none;margin:16px 0 0;padding:0;counter-reset:ev}
+.ev-pasos li{counter-increment:ev;display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--velo)}
+.ev-pasos li::before{content:counter(ev);flex:none;width:30px;height:30px;border-radius:50%;background:var(--azul);color:var(--papel);font:800 14px/30px var(--serif);text-align:center}
+.ev-datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.ev-datos li{background:var(--velo);border-radius:14px;padding:12px 14px}
+.ev-datos strong{display:block;font:900 20px var(--serif)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 /* pedido */
 .pedido{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;align-items:start}
 .caja{background:var(--papel);border-radius:18px;padding:20px}
@@ -116,7 +124,7 @@ legend,.lbl{font:800 13px var(--serif);letter-spacing:.12em;text-transform:upper
 .opcion:has(input:checked){border-color:var(--azul);background:var(--velo)}
 .opcion input{accent-color:var(--azul);width:20px;height:20px;margin:2px 0 0;flex:none}
 .opcion strong{display:block}.opcion span{font-size:15px}
-input[type=text],input[type=tel],select,textarea{width:100%;font:16px var(--sans);color:var(--azul);background:var(--crema);border:1.5px solid var(--azul);border-radius:12px;padding:12px 14px;min-height:48px}
+input[type=text],input[type=tel],input[type=date],input[type=time],input[type=number],select,textarea{width:100%;font:16px var(--sans);color:var(--azul);background:var(--crema);border:1.5px solid var(--azul);border-radius:12px;padding:12px 14px;min-height:48px}
 textarea{min-height:84px;resize:vertical}
 .campo{margin-bottom:16px}.ayuda{font-size:14px;margin:6px 0 0}
 .err{color:var(--error);font-size:14px;font-weight:700;margin:6px 0 0}
@@ -169,7 +177,7 @@ body.con-carrito{padding-bottom:84px}
 <body>
 <header class="wrap top">
   <span class="etq" style="font-size:12px">Zapote · San José</span>
-  <nav aria-label="Secciones"><a href="#menu">Menú</a><a href="#pedido">Tu pedido</a><a href="#merch">Merch</a><a href="#preguntas">Preguntas</a><a href="https://www.instagram.com/vesuvio.cr/" style="gap:6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>vesuvio.cr</a></nav>
+  <nav aria-label="Secciones"><a href="#menu">Menú</a><a href="#pedido">Tu pedido</a><a href="#merch">Merch</a><a href="#eventos">Eventos</a><a href="#preguntas">Preguntas</a><a href="https://www.instagram.com/vesuvio.cr/" style="gap:6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>vesuvio.cr</a></nav>
 </header>
 
 <main id="inicio">
@@ -285,6 +293,52 @@ body.con-carrito{padding-bottom:84px}
   </form>
 </section>
 
+<section class="wrap band" id="eventos" aria-labelledby="tEventos">
+  <div class="titulo"><h2 id="tEventos">Vesuvio en tu evento</h2><p>Llevamos el horno y hacemos las pizzas ahí mismo, para que salgan recién horneadas. Contanos de tu evento y conversamos la cotización por WhatsApp.</p></div>
+  <form class="pedido" id="formEv" novalidate>
+    <div class="caja">
+      <ul class="ev-datos">
+        <li><strong>15 pizzas</strong>mínimo por evento</li>
+        <li><strong>2 semanas</strong>de anticipación, idealmente</li>
+      </ul>
+      <ol class="ev-pasos">
+        <li><span><strong>Contanos de tu evento.</strong> Fecha, lugar y cuántas personas van a ir.</span></li>
+        <li><span><strong>Te escribimos por WhatsApp.</strong> Conversamos los detalles y te mandamos la cotización.</span></li>
+        <li><span><strong>Llegamos con el horno.</strong> Y las pizzas salen calientes para tus invitados.</span></li>
+      </ol>
+    </div>
+    <div class="caja">
+      <div class="campo"><label class="lbl" for="evTipo">Tipo de evento</label>
+        <select id="evTipo"><option value="">Escogé uno</option><option>Cumpleaños</option><option>Reunión familiar o de amigos</option><option>Actividad de empresa</option><option>Boda</option><option>Otro</option></select>
+        <p class="err" id="eEvTipo" hidden>Escogé el tipo de evento.</p></div>
+      <div class="dos">
+        <div class="campo"><label class="lbl" for="evFecha">Fecha</label>
+          <input type="date" id="evFecha">
+          <p class="err" id="eEvFecha" hidden>Escogé una fecha futura.</p></div>
+        <div class="campo"><label class="lbl" for="evHora">Hora</label>
+          <input type="time" id="evHora" step="900">
+          <p class="err" id="eEvHora" hidden>¿A qué hora es?</p></div>
+      </div>
+      <p class="ayuda" id="evPronto" hidden style="margin:-8px 0 16px">Es en menos de dos semanas. Escribinos igual y revisamos si tenemos espacio.</p>
+      <div class="campo"><label class="lbl" for="evPersonas">¿Cuántas personas?</label>
+        <input type="number" id="evPersonas" min="1" inputmode="numeric" placeholder="30">
+        <p class="err" id="eEvPersonas" hidden>Escribí cuántas personas aproximadamente.</p></div>
+      <div class="campo"><label class="lbl" for="evLugar">Lugar del evento</label>
+        <input type="text" id="evLugar" placeholder="Casa en Curridabat, salón en Escazú…">
+        <p class="err" id="eEvLugar" hidden>Contanos dónde es el evento.</p></div>
+      <div class="campo"><label class="lbl" for="evNombre">Tu nombre</label>
+        <input type="text" id="evNombre" autocomplete="name" placeholder="María Rodríguez">
+        <p class="err" id="eEvNombre" hidden>Escribí tu nombre.</p></div>
+      <div class="campo"><label class="lbl" for="evNota">Algo más (opcional)</label>
+        <textarea id="evNota" placeholder="Sabores favoritos, si es al aire libre, si hay niños…"></textarea></div>
+      <a class="btn enviar" id="evEnviar" href="https://wa.me/50685703467" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8A9 9 0 1 1 7.8 20.3L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>
+        Cotizar por WhatsApp</a>
+      <p class="nota">Se abre WhatsApp con los datos de tu evento. Solo tenés que enviarlo.</p>
+    </div>
+  </form>
+</section>
+
 <section class="wrap band" id="preguntas" aria-labelledby="tPreg">
   <div class="titulo"><h2 id="tPreg">Preguntas</h2></div>
   <details><summary>¿Cuándo abren?</summary><p>Dos fines de semana al mes. Anunciamos cada fecha en las historias de <a href="https://www.instagram.com/vesuvio.cr/">@vesuvio.cr</a>.</p></details>
@@ -296,6 +350,7 @@ body.con-carrito{padding-bottom:84px}
   <details><summary>¿Puedo comprar la tote sin pizzas?</summary><p>Sí, en cualquier momento, aunque no haya fecha de pizzas abierta. La recogés, mandás un Uber o te la llevamos con el mismo costo de envío por zona, y coordinamos el día y la hora por WhatsApp.</p></details>
   <details><summary>¿Cómo caliento las empacadas?</summary><p>Precalentá el horno a 200 °C (400 °F) y horneá de 12 a 17 minutos, o hasta el punto que te guste.</p></details>
   <details><summary>¿A dónde llegan y cuánto cuesta el envío?</summary><p>El <span class="diaEmp">día de entrega</span> llevamos las empacadas a zonas a unos 7 km de Zapote: Los Yoses, San Pedro, Curridabat y San Francisco (₡1&#8239;500); La Sabana, Rohrmoser y Tres Ríos (₡2&#8239;500). Con compras de ₡22&#8239;500 o más, el envío es gratis. ¿Otra zona cercana? Escribinos y te confirmamos.</p></details>
+  <details><summary>¿Hacen eventos?</summary><p>Sí. Llevamos el horno y hacemos las pizzas en tu evento, con un mínimo de 15 pizzas. Idealmente escribinos con dos semanas de anticipación. <a href="#eventos">Pedí tu cotización</a>.</p></details>
 </section>
 </main>
 
@@ -618,6 +673,26 @@ if ('IntersectionObserver' in window) {
   obs.observe($('pedido'));
 }
 pintar();
+// Eventos: guía + WhatsApp, sin precio
+(() => {
+  const hoyCR = () => { const d = new Date(Date.now() - 6 * 3600e3); return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 12)); };
+  const hoy = hoyCR(); $('evFecha').min = hoy.toISOString().slice(0, 10);
+  const campos = [['evTipo', 'eEvTipo', v => v], ['evFecha', 'eEvFecha', v => { const d = leer(v); return d && d >= hoy; }], ['evHora', 'eEvHora', v => v], ['evPersonas', 'eEvPersonas', v => +v > 0], ['evLugar', 'eEvLugar', v => v.trim()], ['evNombre', 'eEvNombre', v => v.trim()]];
+  const dias = () => { const d = leer($('evFecha').value); return d ? Math.round((d - hoy) / 864e5) : null; };
+  const pronto = () => { const n = dias(); $('evPronto').hidden = !(n !== null && n >= 0 && n < 14); };
+  const ok = (id, err, f, marcar) => { const bien = !!f($(id).value); if (marcar || bien) { $(err).hidden = bien; $(id).setAttribute('aria-invalid', String(!bien)); } return bien; };
+  const msj = () => { const d = leer($('evFecha').value); const v = id => $(id).value.trim();
+    return ['¡Hola Vesuvio! Quiero cotizar pizzas para un evento.', '', `*Evento:* ${v('evTipo')}`, `*Fecha:* ${d ? largo(d) + ' de ' + d.getUTCFullYear() : ''}`, `*Hora:* ${v('evHora') ? hora12(v('evHora')) : ''}`, `*Personas:* ${v('evPersonas')}`, `*Lugar:* ${v('evLugar')}`, `*Nombre:* ${v('evNombre')}`].concat(v('evNota') ? [`*Nota:* ${v('evNota')}`] : []).join('\n'); };
+  const act = () => { $('evEnviar').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msj()); };
+  campos.forEach(([id, err, f]) => ['input', 'change'].forEach(t => $(id).addEventListener(t, () => { if (!$(err).hidden) ok(id, err, f, true); if (id === 'evFecha') pronto(); act(); })));
+  $('evNota').addEventListener('input', act); act();
+  let empezo = false; $('formEv').addEventListener('input', () => { if (!empezo) { empezo = true; medir('empezar_cotizacion_evento'); } });
+  $('evEnviar').addEventListener('click', e => {
+    const malos = campos.filter(c => !ok(...c, true));
+    if (malos.length) { e.preventDefault(); $(malos[0][0]).focus(); $(malos[0][0]).scrollIntoView({ block: 'center' }); medir('cotizacion_evento_incompleta', { faltan: malos.map(c => c[0]).join(', ') }); return; }
+    act(); medir('cotizar_evento', { tipo: $('evTipo').value, personas: +$('evPersonas').value, dias_anticipacion: dias() });
+  });
+})();
 }
 </script>
 </body>
