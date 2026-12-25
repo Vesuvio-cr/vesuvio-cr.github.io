@@ -116,6 +116,8 @@ section.band{padding-top:clamp(64px,9vw,112px)}
 .ev-datos li{background:var(--velo);border-radius:14px;padding:12px 14px}
 .ev-datos strong{display:block;font:900 20px var(--serif)}
 .ev-datos .ev-sab{grid-column:1/-1}
+.evAbrir{margin-top:4px}.evAbrir svg{transition:transform .2s}.evAbrir[aria-expanded=true] svg{transform:rotate(180deg)}
+#formEv{margin-top:20px}#formEv[hidden]{display:none}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 /* pedido */
 .pedido{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;align-items:start}
@@ -300,7 +302,8 @@ body.con-carrito{padding-bottom:84px}
 
 <section class="wrap band" id="eventos" aria-labelledby="tEventos">
   <div class="titulo"><h2 id="tEventos">Vesuvio en tu evento</h2><p>Llevamos el horno y hacemos las pizzas ahí mismo, para que salgan recién horneadas. Contanos de tu evento y conversamos la cotización por WhatsApp.</p></div>
-  <form class="pedido" id="formEv" novalidate>
+  <button type="button" class="btn evAbrir" id="evAbrir" aria-expanded="false" aria-controls="formEv">Cotizar mi evento <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <form class="pedido" id="formEv" novalidate hidden>
     <div class="caja">
       <ul class="ev-datos">
         <li><strong>15 pizzas</strong>mínimo por evento</li>
@@ -667,6 +670,16 @@ $('enviar').addEventListener('click', e => {
 });
 document.querySelectorAll('input[name=modo]').forEach(r => r.addEventListener('change', () => medir('elegir_entrega', { modo: r.value })));
 document.querySelectorAll('a[href*="waze.com"], a[href*="google.com/maps"]').forEach(l => l.addEventListener('click', () => medir('ver_ubicacion', { app: l.href.includes('waze') ? 'Waze' : 'Google Maps' })));
+// Eventos: el formulario se despliega al tocar el botón
+const abrirEv = (abrir, ir) => {
+  $('formEv').hidden = !abrir; $('evAbrir').setAttribute('aria-expanded', String(abrir));
+  $('evAbrir').firstChild.textContent = abrir ? 'Cerrar ' : 'Cotizar mi evento ';
+  if (abrir) medir('abrir_cotizacion_evento');
+  if (ir) $('eventos').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+};
+$('evAbrir').addEventListener('click', () => abrirEv($('formEv').hidden, false));
+document.querySelectorAll('a[href="#eventos"]').forEach(l => l.addEventListener('click', e => { e.preventDefault(); history.replaceState(null, '', '#eventos'); abrirEv(true, true); }));
+if (location.hash === '#eventos') abrirEv(true, true);
 document.querySelectorAll('.hero .mBtn').forEach(l => l.addEventListener('click', () => medir('ir_a_merch', { desde: 'Portada' })));
 document.querySelectorAll('a[href="#eventos"]').forEach(l => l.addEventListener('click', () => medir('ir_a_eventos', { desde: l.classList.contains('evBtn') ? 'Portada' : 'Otro' })));
 document.querySelectorAll('a.wa, footer a[href*="wa.me"]').forEach(l => l.addEventListener('click', () => medir('contacto_whatsapp')));
